@@ -41,7 +41,7 @@
     b.addEventListener('click', function () {
       cart[name] = (cart[name] || 0) + 1;
       save();
-      b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
+      document.dispatchEvent(new CustomEvent('pb:cart-add', { detail: { button: b } }));
       say(name + ' ajouté. ' + count() + ' article' + (count() > 1 ? 's' : '') + ' dans la commande.');
     });
     item.appendChild(b);
@@ -51,8 +51,9 @@
   function save() { store('pb-cart', cart); render(); }
 
   function render() {
-    var n = count();
+    var n = count(), wasHidden = fab.hidden;
     fab.hidden = n === 0;
+    if (wasHidden && n > 0) document.dispatchEvent(new CustomEvent('pb:cart-shown'));
     fab.querySelector('.count').textContent = n;
     document.querySelectorAll('#carte .item').forEach(function (item) {
       var q = cart[item.dataset.name] || 0;
@@ -129,6 +130,7 @@
     stepCart.hidden = false; stepDone.hidden = true;
     render();
     dialog.showModal();
+    document.dispatchEvent(new CustomEvent('pb:order-open'));
   }
   fab.addEventListener('click', open);
   document.querySelectorAll('[data-open-order]').forEach(function (b) { b.addEventListener('click', open); });
@@ -252,6 +254,7 @@
           '<img src="img/' + esc(c.image) + '.jpg" alt="' + esc(c.image_alt || '') + '" loading="lazy"></picture>' : '';
         return '<div class="event">' + img + tag + '<h3>' + esc(c.titre || '') + '</h3>' + p + '</div>';
       }).join('');
+      document.dispatchEvent(new CustomEvent('pb:moment-rendered'));
     }).catch(function () { /* on garde le contenu HTML */ });
   })();
 })();
