@@ -1,0 +1,13 @@
+{
+  "name": "tuvignon-tests",
+  "private": true,
+  "description": "Vérifications du site Tuvignon : HTML valide, parcours de la page dans Chromium, accessibilité.",
+  "scripts": {
+    "test": "node lancer.js"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "html-validate": "^11.28.0",
+    "playwright": "^1.63.0"
+  }
+}

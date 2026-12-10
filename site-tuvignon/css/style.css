@@ -1,0 +1,1030 @@
+/* Tuvignon : feuille de style
+   Idée directrice : une devanture de boucherie à l'ancienne. Fond laqué noir,
+   lettres dorées à la feuille, filets dorés. Le doré sert aux lettres et aux
+   filets, jamais aux grands aplats. Le bleu-blanc-rouge reste discret, comme
+   dans le logo. */
+
+@font-face {
+  font-family: "Young Serif";
+  src: url("../fonts/young-serif-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Couleurs */
+  --laque: #000;
+  --or: #d8b15a;
+  --or-clair: #f1d993;
+  --filet: rgb(216 177 90 / 0.55);
+  --filet-doux: rgb(216 177 90 / 0.28);
+  --creme: #f2e8d3;
+  --creme-doux: #c9bca2;
+  --sang: #561218;
+  --bleu: #2a47a6;
+  --rouge: #c8202f;
+  --erreur: #ff8f84;
+  --dore: linear-gradient(172deg, #fff2c2 0%, #edcc78 24%, #bf8f35 50%, #f2d687 68%, #9a6a21 100%);
+
+  /* Typographie */
+  --serif: "Young Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+
+  /* Mise en page */
+  --mesure: 72rem;
+  --gouttiere: clamp(1.25rem, 4vw, 3rem);
+  --largeur: min(100% - 2 * var(--gouttiere), var(--mesure));
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 5.5rem;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--laque);
+  color: var(--creme);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-size-adjust: 0.526;
+}
+
+h1,
+h2,
+h3,
+.marque,
+.sceau,
+.telephone {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size-adjust: 0.5;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: var(--or-clair);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--or-clair);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--or);
+  color: #000;
+}
+
+.icone {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Lien d'évitement : visible seulement au clavier */
+.lien-evitement {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 20;
+  padding: 0.75rem 1rem;
+  background: var(--or-clair);
+  color: #000;
+  font-weight: 600;
+  translate: 0 -200%;
+}
+
+.lien-evitement:focus {
+  translate: 0 0;
+}
+
+#titre-principal:focus {
+  outline: none;
+}
+
+/* ---------- En-tête ---------- */
+
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+  background: rgb(0 0 0 / 0.94);
+  border-block-end: 1px solid var(--filet-doux);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  inline-size: var(--largeur);
+  min-block-size: 4.25rem;
+  margin-inline: auto;
+}
+
+/* La largeur naturelle de la rangée doit rester mesurable (voir main.js) */
+.header-inner > * {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.marque {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-inline-end: auto;
+  color: var(--or);
+  font-size: 1.375rem;
+  text-decoration: none;
+}
+
+.marque img {
+  inline-size: 2.75rem;
+}
+
+@media (max-width: 27rem) {
+  .marque span {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.menu-button,
+.appel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 2.75rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--or);
+  font: 600 0.9375rem/1 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.menu-button {
+  anchor-name: --menu-button;
+  background: transparent;
+  color: var(--creme);
+}
+
+.menu-button:hover {
+  background: rgb(216 177 90 / 0.14);
+}
+
+.appel {
+  background: var(--or);
+  color: #000;
+}
+
+.appel:hover {
+  background: var(--or-clair);
+  color: #000;
+}
+
+.site-menu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-menu a {
+  display: block;
+  padding: 0.85rem 1rem;
+  color: var(--creme);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.site-menu a:hover {
+  color: var(--or-clair);
+  text-decoration: underline;
+}
+
+/* Mise en page étroite : la liste est un popover ancré au bouton Menu */
+.site-menu[popover] {
+  position: fixed;
+  inset: auto;
+  /* Repli sans anchor() : à peu près la hauteur de l'en-tête */
+  inset-block-start: 4.75rem;
+  inset-block-start: anchor(--menu-button bottom);
+  inset-inline-end: var(--gouttiere);
+  inline-size: min(80dvw, 20rem);
+  max-inline-size: calc(100dvw - 2rem);
+  block-size: fit-content;
+  max-block-size: calc(100dvh - 6rem);
+  margin: 0.5rem 0 0;
+  padding: 0.5rem;
+  overflow: auto;
+  background: var(--laque);
+  color: var(--creme);
+  border: 1px solid var(--or);
+}
+
+.site-menu[popover] li + li {
+  border-block-start: 1px solid var(--filet-doux);
+}
+
+.site-menu[popover] a {
+  font-size: 1.125rem;
+}
+
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+/* Mise en page large : la même liste en ligne dans l'en-tête */
+.site-header.is-wide .menu-button,
+.site-header.sans-popover .menu-button {
+  display: none;
+}
+
+.site-header.is-wide .site-menu,
+.site-header.sans-popover .site-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.site-header.is-wide .site-menu a,
+.site-header.sans-popover .site-menu a {
+  padding: 0.6rem 0.75rem;
+}
+
+/* Repli si le polyfill ne se charge pas : les liens passent sur un second rang */
+.site-header.sans-popover .header-inner {
+  flex-wrap: wrap;
+}
+
+.site-header.sans-popover .site-nav {
+  order: 1;
+  flex-basis: 100%;
+}
+
+.site-header.sans-popover .site-menu {
+  flex-wrap: wrap;
+}
+
+.site-header.is-measuring * {
+  transition: none !important;
+}
+
+/* ---------- Accueil : l'enseigne ---------- */
+
+.accueil {
+  inline-size: var(--largeur);
+  margin-inline: auto;
+  padding-block: clamp(2rem, 6vw, 4.5rem) clamp(3.5rem, 8vw, 6.5rem);
+}
+
+.enseigne {
+  position: relative;
+  display: grid;
+  grid-template-areas:
+    "embleme"
+    "titre";
+  justify-items: start;
+  gap: 1.5rem;
+  padding: clamp(1.75rem, 5vw, 3.75rem) clamp(1.5rem, 5vw, 4rem);
+  border: 1px solid var(--or);
+  outline: 1px solid var(--or);
+  outline-offset: -9px;
+}
+
+/* Losanges dorés aux quatre coins, qui coupent les deux filets */
+.enseigne::before {
+  --coin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M13 0 26 13 13 26 0 13Z' fill='%23000'/%3E%3Cpath d='M13 6 20 13 13 20 6 13Z' fill='%23d8b15a'/%3E%3C/svg%3E");
+  content: "";
+  position: absolute;
+  inset: -8px;
+  pointer-events: none;
+  background:
+    var(--coin) top left / 26px 26px no-repeat,
+    var(--coin) top right / 26px 26px no-repeat,
+    var(--coin) bottom left / 26px 26px no-repeat,
+    var(--coin) bottom right / 26px 26px no-repeat;
+}
+
+.enseigne h1 {
+  grid-area: titre;
+  margin: 0;
+  color: var(--or);
+  font-size: clamp(2.6rem, 1.2rem + 4.4vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+.embleme {
+  grid-area: embleme;
+  inline-size: 10rem;
+}
+
+@media (min-width: 48rem) {
+  .enseigne {
+    grid-template-areas: "titre embleme";
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+  }
+
+  .embleme {
+    inline-size: clamp(12rem, 6rem + 14vw, 17rem);
+  }
+}
+
+/* Lettres dorées, avec un seul reflet au chargement */
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .dore {
+    background-image:
+      linear-gradient(105deg, transparent 42%, rgb(255 250 228 / 0.9) 50%, transparent 58%),
+      var(--dore);
+    background-size: 300% 100%, 100% 100%;
+    background-position: 100% 0, 0 0;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .dore {
+      animation: reflet 2.4s cubic-bezier(0.35, 0.1, 0.2, 1) 0.5s both;
+    }
+  }
+}
+
+@keyframes reflet {
+  from {
+    background-position: 100% 0, 0 0;
+  }
+
+  to {
+    background-position: 0% 0, 0 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .dore {
+    background: none;
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+  }
+}
+
+.accueil-suite {
+  display: grid;
+  gap: 1.75rem;
+  margin-block-start: clamp(1.75rem, 4vw, 2.5rem);
+  padding-inline: clamp(1.5rem, 5vw, 4rem);
+}
+
+.chapeau {
+  max-inline-size: 36rem;
+  margin: 0;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ---------- Boutons ---------- */
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 3rem;
+  padding: 0.75rem 1.4rem;
+  border: 1px solid var(--or);
+  background: linear-gradient(180deg, #f1d684, #c9993d);
+  color: #000;
+  font: 600 1rem/1.2 var(--sans);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.bouton:hover {
+  background: linear-gradient(180deg, #f8e6ad, #d9ad52);
+  color: #000;
+}
+
+.bouton:active {
+  translate: 0 1px;
+}
+
+.bouton-filet {
+  background: transparent;
+  color: var(--or-clair);
+}
+
+.bouton-filet:hover {
+  background: rgb(216 177 90 / 0.14);
+  color: #fff;
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  inline-size: var(--largeur);
+  margin-inline: auto;
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  border-block-start: 1px solid var(--filet-doux);
+}
+
+.section h2 {
+  margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
+  color: var(--or);
+  font-size: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
+  line-height: 1.1;
+}
+
+.section h2:has(+ .intro) {
+  margin-block-end: 0.75rem;
+}
+
+.intro {
+  max-inline-size: 38rem;
+  margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
+  color: var(--creme-doux);
+}
+
+/* ---------- Prestations : les panneaux de la devanture ---------- */
+
+.devanture {
+  display: grid;
+  gap: 1px;
+  border: 1px solid var(--filet);
+  background: var(--filet);
+}
+
+@media (min-width: 62rem) {
+  .devanture {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.panneau {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--laque);
+}
+
+.panneau h3 {
+  margin: 0;
+  color: var(--creme);
+  font-size: clamp(1.5rem, 1.3rem + 0.6vw, 1.75rem);
+  line-height: 1.15;
+}
+
+.panneau p {
+  margin: 0;
+}
+
+.pour-qui {
+  color: var(--creme-doux);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.liste {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.liste li {
+  position: relative;
+  padding-inline-start: 1.25rem;
+}
+
+.liste li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0.1rem;
+  inset-block-start: 0.6em;
+  inline-size: 0.42rem;
+  block-size: 0.42rem;
+  background: var(--or);
+  rotate: 45deg;
+}
+
+.lien-action {
+  margin-block-start: auto;
+  padding-block-start: 0.5rem;
+  color: var(--or-clair);
+  font-weight: 600;
+}
+
+.panneau-camion {
+  background: var(--sang);
+}
+
+.panneau-entete {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.panneau-camion .pour-qui {
+  color: #e3d2b8;
+}
+
+/* Le cachet « Bientôt » : un statut, pas une décoration */
+.sceau {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: 5.25rem;
+  aspect-ratio: 1;
+  margin: -0.5rem -0.25rem 0 0;
+  border: 1px solid var(--or);
+  border-radius: 50%;
+  outline: 1px solid var(--or);
+  outline-offset: -5px;
+  color: var(--or-clair);
+  font-size: 1.0625rem;
+  rotate: -12deg;
+}
+
+/* ---------- Réalisations : la vitrine ---------- */
+
+.vitrine {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+@media (min-width: 56rem) {
+  .vitrine {
+    grid-template-columns: 7fr 5fr;
+    align-items: end;
+  }
+}
+
+.cadre {
+  margin: 0;
+}
+
+.cadre img {
+  inline-size: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--filet);
+}
+
+.cadre figcaption {
+  max-inline-size: 34rem;
+  margin-block-start: 0.85rem;
+  color: var(--creme-doux);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* ---------- Secteur : texte et carte ---------- */
+
+.secteur {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+  align-items: center;
+}
+
+@media (min-width: 56rem) {
+  .secteur {
+    grid-template-columns: 5fr 7fr;
+  }
+}
+
+.secteur-texte p {
+  max-inline-size: 34rem;
+  margin: 0 0 1rem;
+}
+
+.carte-cadre {
+  container-type: inline-size;
+  margin: 0;
+}
+
+.carte {
+  inline-size: 100%;
+  block-size: auto;
+  overflow: hidden;
+  border: 1px solid var(--filet-doux);
+  font-family: var(--sans);
+}
+
+/* Un liseré noir autour des noms les garde lisibles sur le fleuve et les cercles */
+.carte text {
+  paint-order: stroke;
+  stroke: #000;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+.carte-cercles circle {
+  fill: none;
+  stroke: var(--filet-doux);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+}
+
+.carte-echelle text {
+  fill: var(--creme-doux);
+  font-size: 13px;
+}
+
+.carte-fleuve {
+  fill: none;
+  stroke: #6f8fd0;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.carte-nom-fleuve {
+  fill: #9fb6e6;
+  font-size: 15px;
+  font-style: italic;
+}
+
+.carte-villes circle {
+  fill: var(--or);
+}
+
+.carte-villes text {
+  fill: var(--creme);
+  font-size: 15px;
+}
+
+.carte-tarascon circle {
+  fill: var(--or-clair);
+}
+
+.carte-tarascon .anneau {
+  fill: none;
+  stroke: var(--or);
+  stroke-width: 1.5;
+}
+
+.carte-tarascon text {
+  fill: var(--or-clair);
+  font-family: var(--serif);
+  font-size: 22px;
+}
+
+/* Carte étroite (téléphone) : seulement les grandes villes, en plus gros */
+@container (max-width: 34rem) {
+  .carte .secondaire text {
+    display: none;
+  }
+
+  .carte-villes text {
+    font-size: 27px;
+  }
+
+  .carte-tarascon text {
+    font-size: 34px;
+  }
+
+  .carte-echelle text,
+  .carte-nom-fleuve {
+    font-size: 23px;
+  }
+}
+
+/* ---------- Contact ---------- */
+
+.contact {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  align-items: start;
+}
+
+@media (min-width: 56rem) {
+  .contact {
+    grid-template-columns: 5fr 7fr;
+  }
+
+  .coordonnees {
+    position: sticky;
+    inset-block-start: 6.5rem;
+  }
+}
+
+.coordonnees > p {
+  max-inline-size: 30rem;
+  margin: 0 0 2rem;
+}
+
+.moyens {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+}
+
+.moyens dt {
+  color: var(--creme-doux);
+  font-size: 0.9375rem;
+}
+
+.moyens dd {
+  margin: 0.15rem 0 0;
+}
+
+.telephone {
+  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
+  font-variant-numeric: lining-nums;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.formulaire {
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  border: 1px solid var(--filet);
+}
+
+.choix {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choix legend {
+  margin-block-end: 0.5rem;
+  padding: 0;
+  font-weight: 600;
+}
+
+.options {
+  display: grid;
+  gap: 0.25rem;
+}
+
+@media (min-width: 36rem) {
+  .options {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.options label {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-block-size: 2.75rem;
+  cursor: pointer;
+}
+
+.options input {
+  flex-shrink: 0;
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  margin: 0;
+  accent-color: var(--or);
+}
+
+.champ {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.champ label {
+  font-weight: 600;
+}
+
+.champs-ligne {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 36rem) {
+  .champs-ligne {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.requis {
+  color: var(--or);
+}
+
+.aide {
+  color: var(--creme-doux);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+input:not([type="radio"]),
+textarea {
+  inline-size: 100%;
+  min-block-size: 3rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #8a7550;
+  border-radius: 2px;
+  background: #0c0a07;
+  color: var(--creme);
+  font: inherit;
+  font-size: max(1rem, 1em);
+}
+
+textarea {
+  min-block-size: 8rem;
+  resize: vertical;
+}
+
+input:not([type="radio"]):focus-visible,
+textarea:focus-visible {
+  border-color: var(--or-clair);
+  outline-offset: 1px;
+}
+
+:is(input, textarea):user-invalid {
+  border-color: var(--erreur);
+}
+
+.erreur {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.15rem 0 0;
+  color: var(--erreur);
+  font-size: 0.9375rem;
+}
+
+.champ:has(:user-invalid) .erreur,
+.choix:has(:user-invalid) .erreur {
+  display: flex;
+}
+
+.icone-erreur {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  border-radius: 50%;
+  background: var(--erreur);
+  color: #000;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.note {
+  margin: 0;
+  color: var(--creme-doux);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.formulaire .bouton {
+  justify-self: start;
+}
+
+.statut {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.statut:empty {
+  display: none;
+}
+
+/* ---------- Pied de page ---------- */
+
+.pied {
+  margin-block-start: clamp(2rem, 5vw, 4rem);
+  border-block-start: 1px solid var(--filet-doux);
+}
+
+.pied-inner {
+  display: grid;
+  gap: 1rem;
+  inline-size: var(--largeur);
+  margin-inline: auto;
+  padding-block: 2.5rem;
+  color: var(--creme-doux);
+  font-size: 0.9375rem;
+}
+
+.pied-inner p {
+  margin: 0;
+}
+
+.pied-marque {
+  color: var(--creme);
+}
+
+.mentions summary {
+  inline-size: fit-content;
+  color: var(--or-clair);
+  cursor: pointer;
+}
+
+.mentions dl {
+  display: grid;
+  gap: 0.75rem;
+  max-inline-size: 44rem;
+  margin: 1rem 0 0;
+}
+
+.mentions dt {
+  color: var(--creme);
+  font-weight: 600;
+}
+
+.mentions dd {
+  margin: 0;
+}
+
+/* Le ruban tricolore du logo, en fin de page */
+.ruban {
+  block-size: 4px;
+  background: linear-gradient(90deg, var(--bleu) 0 33.33%, #f4efe6 33.33% 66.66%, var(--rouge) 66.66% 100%);
+}
+
+/* Texte réservé aux lecteurs d'écran */
+.visuellement-cache:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
