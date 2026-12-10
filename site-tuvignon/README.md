@@ -60,8 +60,9 @@ Après la première mise en ligne :
   pour qu'une mise à jour s'affiche tout de suite ; les images sont gardées 7 jours,
   les polices un an. Une photo remplacée sous le même nom peut donc rester l'ancienne
   jusqu'à 7 jours chez un visiteur déjà venu : lui donner un nouveau nom évite cela ;
-- interdit l'affichage du site dans le cadre d'un autre site et la liste des fichiers
-  d'un dossier.
+- interdit l'affichage du site dans un cadre (iframe) et la liste des fichiers d'un
+  dossier, bloque caméra, position et micro (inutiles ici), et ne transmet aux autres
+  sites que le nom de domaine d'où vient le visiteur.
 
 Ces réglages ont été vérifiés sur Apache 2.4, dont le serveur LiteSpeed de Hostinger
 reprend les règles pour ce fichier.
