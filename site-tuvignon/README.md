@@ -4,20 +4,67 @@ Site d'une page pour Tuvignon, boucher artisan à Tarascon : renfort en boucheri
 traiteur et événements, camion rôtissoire (bientôt).
 
 Le site tient en fichiers statiques (HTML, CSS, un peu de JavaScript), sans outil à
-installer. Il peut être mis en ligne tel quel chez n'importe quel hébergeur de sites
-statiques.
+installer. Tout ce qui est mis en ligne se trouve dans le dossier `public/`, prêt pour
+Hostinger.
 
 ## Voir le site sur son ordinateur
 
 ```sh
-cd site-tuvignon
+cd site-tuvignon/public
 python3 -m http.server 8000
 ```
 
 Puis ouvrir http://localhost:8000 dans le navigateur.
 
-Pour la mise en ligne, seuls comptent `index.html` et les dossiers `css`, `js`, `img` et
-`fonts` : le dossier `tests` et ce fichier ne servent qu'au développement.
+## Mise en ligne sur Hostinger
+
+Seul le **contenu** du dossier `public/` va sur le serveur, fichier caché `.htaccess`
+compris. Le dossier `tests` et ce fichier restent sur l'ordinateur.
+
+Il faut d'abord un site dans hPanel, rattaché au nom de domaine (ou à l'adresse
+provisoire que Hostinger propose). Ensuite, deux façons de déposer les fichiers :
+
+**Avec l'outil en ligne de commande de Hostinger** (le plus simple pour les mises à jour) :
+
+```sh
+hostinger auth login                                   # une seule fois : connexion au compte
+hostinger up site-tuvignon/public --domain votre-domaine.fr --dry-run   # montre ce qui sera fait
+hostinger up site-tuvignon/public --domain votre-domaine.fr
+```
+
+Chaque envoi remplace tous les fichiers du site par ceux de `public/`.
+Installation de l'outil : https://github.com/hostinger/api-cli
+
+**Avec le gestionnaire de fichiers de hPanel** :
+
+1. Faire une archive du contenu de `public/` (la commande garde le fichier caché
+   `.htaccess`, que le Finder de macOS ne montre pas) :
+   ```sh
+   cd site-tuvignon/public && zip -r ../tuvignon.zip .
+   ```
+2. Dans hPanel, ouvrir le gestionnaire de fichiers du site, aller dans `public_html`,
+   supprimer `default.php` (la page d'attente de Hostinger), envoyer `tuvignon.zip`,
+   puis l'extraire sur place et supprimer l'archive.
+
+Après la première mise en ligne :
+
+- Le certificat HTTPS gratuit de Hostinger s'installe quand le domaine pointe vers
+  l'hébergement ; tant qu'il manque, le navigateur affiche une alerte.
+- Vérifier que `http://` et `www.` mènent bien à `https://votre-domaine.fr/`.
+- Remplacer l'adresse de l'image de partage par l'adresse complète (voir plus bas).
+
+### Ce que fait le fichier `.htaccess`
+
+- envoie tous les visiteurs vers `https://` et vers l'adresse sans `www` ;
+- demande au navigateur de vérifier la page, les styles et les scripts à chaque visite,
+  pour qu'une mise à jour s'affiche tout de suite ; les images sont gardées 7 jours,
+  les polices un an. Une photo remplacée sous le même nom peut donc rester l'ancienne
+  jusqu'à 7 jours chez un visiteur déjà venu : lui donner un nouveau nom évite cela ;
+- interdit l'affichage du site dans le cadre d'un autre site et la liste des fichiers
+  d'un dossier.
+
+Ces réglages ont été vérifiés sur Apache 2.4, dont le serveur LiteSpeed de Hostinger
+reprend les règles pour ce fichier.
 
 ## Vérifier le site
 
@@ -35,16 +82,20 @@ npm test
 
 ## À compléter avant la mise en ligne
 
-Les principaux endroits sont signalés par un commentaire `À FAIRE` dans `index.html`.
-Pour le téléphone et l'e-mail, le plus sûr est un rechercher-remplacer sur tout le
-fichier : chaque valeur provisoire apparaît plusieurs fois.
+Les principaux endroits sont signalés par un commentaire `À FAIRE` dans
+`public/index.html`. Pour le téléphone et l'e-mail, le plus sûr est un
+rechercher-remplacer sur tout le fichier : chaque valeur provisoire apparaît plusieurs
+fois.
 
 | Quoi | Où | Valeur provisoire à remplacer |
 |------|----|-------------------|
-| Numéro de téléphone (texte et liens `tel:`) | en-tête, accueil, contact, messages du formulaire, fiche JSON-LD | `06&nbsp;XX&nbsp;XX&nbsp;XX&nbsp;XX` (garder les `&nbsp;` entre les paires de chiffres) et `+33XXXXXXXXX` |
-| Adresse e-mail | attribut `action` du formulaire, lien e-mail, messages du formulaire, fiche JSON-LD | `contact@tuvignon.example` |
-| Mentions légales (nom, SIRET, adresse, hébergeur) | pied de page | entre crochets `[...]` |
+| Numéro de téléphone (texte et liens `tel:`) | en-tête, accueil, contact, messages du formulaire, message sans JavaScript, fiche JSON-LD | `06&nbsp;XX&nbsp;XX&nbsp;XX&nbsp;XX` (garder les `&nbsp;` entre les paires de chiffres) et `+33XXXXXXXXX` |
+| Adresse e-mail | attribut `data-adresse` du formulaire, lien e-mail, messages du formulaire, message sans JavaScript, fiche JSON-LD | `contact@tuvignon.example` |
+| Mentions légales (nom, SIRET, adresse) | pied de page | entre crochets `[...]` |
 | Adresse complète de l'image de partage | balise `og:image` | `img/og-tuvignon.jpg` |
+
+L'hébergeur est déjà indiqué dans les mentions légales (Hostinger International Ltd) :
+à changer si le site part ailleurs.
 
 ## Textes à faire valider par l'artisan
 
@@ -54,27 +105,38 @@ Ces textes ont été rédigés à partir du brief et des photos ; ils sont à co
   « Découpe et service devant vos invités ») ;
 - l'offre du camion rôtissoire (poulets rôtis et accompagnements) ;
 - le secteur d'intervention et la liste des communes ;
-- les légendes des photos.
+- les légendes des photos ;
+- les mentions légales, dont le paragraphe sur les données personnelles.
 
 ## Formulaire de devis
 
-Le site n'a pas de serveur : le bouton « Préparer l'e-mail » ouvre la messagerie du
-visiteur avec la demande déjà rédigée. Pour recevoir les demandes sans passer par la
-messagerie du visiteur, il faudra brancher un service de formulaire (celui de
-l'hébergeur, ou un service comme Formspree).
+Le site n'a pas de serveur d'envoi : le bouton « Préparer l'e-mail » ouvre la
+messagerie du visiteur avec la demande déjà rédigée. L'adresse de destination est dans
+l'attribut `data-adresse` du formulaire, et non dans `action` : sur un site en HTTPS,
+Chrome traite un formulaire qui vise une adresse `mailto:` comme non sécurisé (alerte
+dans la console, note « Bonnes pratiques » de Lighthouse à 77 au lieu de 100).
+
+Sans JavaScript, le formulaire ne peut rien préparer : il est masqué et un message
+donne le téléphone et l'e-mail à la place.
 
 La demande voyage dans un lien `mailto:`, que certaines messageries tronquent au-delà
 d'environ 2 000 caractères. Le message est donc limité à 800 caractères, ce qui laisse
 de la marge pour un texte en français. Si le lien dépasse malgré tout la limite, le
 site n'ouvre rien et propose d'appeler ou d'écrire directement.
 
+Pour recevoir les demandes sans passer par la messagerie du visiteur, Hostinger peut
+exécuter un petit script PHP d'envoi ; il faudra alors une adresse e-mail sur le
+domaine et une protection contre les robots.
+
 ## Contenu du dossier
 
-- `index.html` : la page
-- `css/style.css` : la mise en forme
-- `js/main.js` : menu sur téléphone et formulaire
-- `js/vendor/` : polyfill du menu (`popover`) pour les navigateurs d'avant 2024, chargé
-  seulement par eux (licence BSD, incluse)
-- `img/` : logo détouré, photos recadrées, icônes, image de partage
-- `fonts/` : polices Young Serif et Archivo (licence SIL Open Font License, incluse)
+- `public/` : ce qui est mis en ligne
+  - `index.html` : la page
+  - `.htaccess` : réglages du serveur (HTTPS, adresse sans `www`, cache, sécurité)
+  - `css/style.css` : la mise en forme
+  - `js/main.js` : menu sur téléphone et formulaire
+  - `js/vendor/` : polyfill du menu (`popover`) pour les navigateurs d'avant 2024,
+    chargé seulement par eux (licence BSD, incluse)
+  - `img/` : logo détouré, photos recadrées, icônes, image de partage
+  - `fonts/` : polices Young Serif et Archivo (licence SIL Open Font License, incluse)
 - `tests/` : vérifications automatiques (à ne pas mettre en ligne)

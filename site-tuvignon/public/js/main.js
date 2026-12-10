@@ -234,8 +234,7 @@ form.addEventListener("submit", (event) => {
   if (valeur("lieu")) lignes.push(`Commune : ${valeur("lieu")}`);
 
   const objet = `Demande de devis : ${sujets[valeur("sujet")] ?? "demande"}`;
-  const adresse = form.getAttribute("action");
-  const lien = `${adresse}?subject=${encodeURIComponent(objet)}&body=${encodeURIComponent(lignes.join("\r\n"))}`;
+  const lien = `mailto:${form.dataset.adresse}?subject=${encodeURIComponent(objet)}&body=${encodeURIComponent(lignes.join("\r\n"))}`;
 
   if (lien.length > LONGUEUR_MAX_LIEN) {
     afficherStatut(modeleTropLong);

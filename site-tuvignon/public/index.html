@@ -222,7 +222,7 @@
           </div>
           <div>
             <dt>Par e-mail</dt>
-            <!-- À FAIRE : adresse réelle (la même que dans l'attribut action du formulaire) -->
+            <!-- À FAIRE : adresse réelle (la même que dans l'attribut data-adresse du formulaire) -->
             <dd><a href="mailto:contact@tuvignon.example">contact@tuvignon.example</a></dd>
           </div>
           <div>
@@ -233,8 +233,13 @@
       </div>
 
       <!-- Sans serveur : le formulaire prépare un e-mail dans la messagerie du visiteur.
-           À FAIRE : remplacer l'adresse dans action par la vraie. -->
-      <form class="formulaire" id="form-devis" action="mailto:contact@tuvignon.example" method="post" enctype="text/plain" aria-labelledby="contact-titre">
+           L'adresse est dans data-adresse et non dans action : une cible mailto: rend le
+           formulaire « non sécurisé » pour Chrome sur un site en HTTPS.
+           À FAIRE : remplacer l'adresse dans data-adresse par la vraie. -->
+      <noscript>
+        <p class="devis-sans-js">Le formulaire a besoin de JavaScript, qui est désactivé dans votre navigateur. Pour demander un devis, appelez le <a href="tel:+33XXXXXXXXX">06&nbsp;XX&nbsp;XX&nbsp;XX&nbsp;XX</a> ou écrivez à <a href="mailto:contact@tuvignon.example">contact@tuvignon.example</a> en précisant votre demande, la date et la commune.</p>
+      </noscript>
+      <form class="formulaire" id="form-devis" method="post" data-adresse="contact@tuvignon.example" aria-labelledby="contact-titre">
         <fieldset class="choix">
           <legend>Votre demande concerne <span class="requis" aria-hidden="true">*</span></legend>
           <div class="options">
@@ -297,14 +302,14 @@
       <p class="pied-marque">Tuvignon, prestataire boucherie, rôtissoire et événementiel à Tarascon.</p>
       <details class="mentions">
         <summary>Mentions légales</summary>
-        <!-- À FAIRE : compléter avec les informations de l'entreprise et de l'hébergeur. -->
+        <!-- À FAIRE : compléter avec les informations de l'entreprise. L'hébergeur est Hostinger : à changer si le site part ailleurs. -->
         <dl>
           <div><dt>Éditeur</dt><dd>[Prénom Nom], entreprise individuelle Tuvignon, [adresse], Tarascon (13150)</dd></div>
           <div><dt>SIRET</dt><dd>[à compléter]</dd></div>
           <div><dt>Contact</dt><dd>06&nbsp;XX&nbsp;XX&nbsp;XX&nbsp;XX, contact@tuvignon.example</dd></div>
           <div><dt>Directeur de la publication</dt><dd>[Prénom Nom]</dd></div>
-          <div><dt>Hébergeur</dt><dd>[nom, adresse et téléphone de l’hébergeur]</dd></div>
-          <div><dt>Données personnelles</dt><dd>Ce site n’utilise pas de cookies et n’enregistre aucune donnée. Le formulaire prépare un e-mail dans votre messagerie&nbsp;: rien n’est envoyé tant que vous ne l’envoyez pas vous-même.</dd></div>
+          <div><dt>Hébergeur</dt><dd>Hostinger International Ltd, 61 Lordou Vironos Street, 6023 Larnaca, Chypre. Téléphone&nbsp;: +370&nbsp;645&nbsp;03378.</dd></div>
+          <div><dt>Données personnelles</dt><dd>Ce site n’utilise pas de cookies et ne collecte aucune donnée personnelle. Le formulaire prépare un e-mail dans votre messagerie&nbsp;: rien n’est envoyé tant que vous ne l’envoyez pas vous-même. Comme tout serveur web, celui de l’hébergeur tient un journal technique des visites (adresse IP, date, page demandée) pour la sécurité du service.</dd></div>
           <div><dt>Photos et logo</dt><dd>© Tuvignon. Polices Young Serif et Archivo sous licence SIL Open Font License.</dd></div>
         </dl>
       </details>

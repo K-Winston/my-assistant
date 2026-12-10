@@ -963,6 +963,20 @@ textarea:focus-visible {
   display: none;
 }
 
+/* Sans JavaScript, le formulaire ne peut rien préparer : le message de <noscript> le remplace. */
+@media (scripting: none) {
+  .formulaire {
+    display: none;
+  }
+}
+
+.devis-sans-js {
+  margin: 0;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  border: 1px solid var(--filet);
+  line-height: 1.5;
+}
+
 /* ---------- Pied de page ---------- */
 
 .pied {

@@ -8,7 +8,7 @@ const parcours = require("./parcours");
 const relecture = require("./relecture");
 
 (async () => {
-  const racine = path.resolve(__dirname, "..");
+  const racine = path.resolve(__dirname, "..", "public");
   const resultats = [];
   const verifier = (nom, ok, detail = "") => resultats.push({ nom, ok, detail });
 

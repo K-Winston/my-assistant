@@ -25,6 +25,9 @@ module.exports = async function parcours(navigateur, SITE, verifier) {
   p.on("pageerror", (e) => messages.push(`erreur : ${e.message}`));
   await p.goto(SITE, { waitUntil: "networkidle" });
   await axe(p, "téléphone", verifier);
+  const cible = (await p.locator("#form-devis").getAttribute("action")) ?? "";
+  verifier("formulaire : pas de cible mailto: dans action (en HTTPS, Chrome le traite comme un formulaire non sécurisé)",
+    !/^\s*mailto:/i.test(cible), `action="${cible}"`);
 
   const menu = p.locator("#site-menu");
   const boutonMenu = p.getByRole("button", { name: "Menu" });
@@ -153,6 +156,11 @@ module.exports = async function parcours(navigateur, SITE, verifier) {
   await np.getByRole("button", { name: "Menu" }).click();
   verifier("sans JavaScript : le menu s’ouvre quand même", await np.locator("#site-menu").evaluate((m) => m.matches(":popover-open")));
   verifier("sans JavaScript : pas de défilement horizontal", !(await debordeEnLargeur(np)));
+  verifier("sans JavaScript : le formulaire, qui ne peut rien envoyer, est masqué", !(await affiche(np.locator("#form-devis"))));
+  const repli = np.locator(".devis-sans-js");
+  verifier("sans JavaScript : un message donne le téléphone et l’e-mail à la place",
+    (await repli.count()) === 1 && (await repli.isVisible())
+      && (await repli.locator('a[href^="tel:"]').count()) === 1 && (await repli.locator('a[href^="mailto:"]').count()) === 1);
   await nj.close();
 
   // ---------- Petit téléphone (320 px) ----------
