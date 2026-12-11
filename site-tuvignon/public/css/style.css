@@ -673,6 +673,8 @@ a:hover {
     radial-gradient(circle at 50% 40%, rgb(174 42 32 / 0.16), transparent 70%),
     var(--laque);
   border-block-start: 1px solid var(--filet-doux);
+  /* L'affiche penchée de l'animation ne doit pas faire défiler la page en largeur */
+  overflow: clip;
 }
 
 .affiche {
@@ -1260,4 +1262,262 @@ textarea:focus-visible {
   clip-path: inset(50%) !important;
   border: 0 !important;
   white-space: nowrap !important;
+}
+
+/* ---------- Mouvement ----------
+   Tout est réservé aux visiteurs qui acceptent le mouvement. Les états de départ
+   ne s'appliquent que sous la classe « anime », posée par main.js : sans JavaScript,
+   rien n'est caché. */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Accueil : le métier, le texte et les boutons arrivent après le nom doré */
+  .accueil h1 .metier,
+  .chapeau,
+  .actions {
+    animation: monter 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .accueil h1 .metier {
+    animation-delay: 0.35s;
+  }
+
+  .chapeau {
+    animation-delay: 0.55s;
+  }
+
+  .actions {
+    animation-delay: 0.7s;
+  }
+
+  /* La photo se découvre comme un couvercle qu'on soulève : un rideau noir remonte.
+     La photo elle-même est peinte dès le départ (elle reste l'élément LCP). */
+  .accueil-figure {
+    position: relative;
+  }
+
+  .accueil-figure::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    background: var(--laque);
+    transform-origin: top;
+    animation: rideau 1.1s cubic-bezier(0.7, 0, 0.2, 1) 0.2s both;
+    pointer-events: none;
+  }
+
+  .accueil-photo {
+    animation: cadre 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.6s both;
+  }
+
+  /* Boutons : un reflet doré passe au survol */
+  .bouton {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .bouton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(105deg, transparent 35%, rgb(255 250 228 / 0.55) 50%, transparent 65%);
+    translate: -110% 0;
+    transition: translate 0.6s cubic-bezier(0.3, 0.6, 0.2, 1);
+    pointer-events: none;
+  }
+
+  .bouton:hover::after {
+    translate: 110% 0;
+  }
+
+  /* Spécialités : chaque plat s'inscrit sur la carte, un filet doré se trace au-dessus */
+  .anime .plat {
+    position: relative;
+    border-block-start-color: transparent;
+  }
+
+  .anime .plat::before {
+    content: "";
+    position: absolute;
+    inset: -1px 0 auto;
+    block-size: 1px;
+    background: var(--or);
+    transform-origin: left;
+    scale: 0 1;
+    transition: scale 0.9s cubic-bezier(0.6, 0, 0.2, 1), background-color 1.2s ease 0.9s;
+  }
+
+  .anime .plat:first-child::before {
+    display: none;
+  }
+
+  .anime .plat > * {
+    opacity: 0;
+    translate: 0 0.6rem;
+    transition: opacity 0.7s ease, translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .anime .plats.vu .plat::before {
+    scale: 1 1;
+    background-color: var(--filet-doux);
+  }
+
+  .anime .plats.vu .plat > * {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .anime .plat:nth-child(2) > *,
+  .anime .plat:nth-child(2)::before {
+    transition-delay: 0.15s;
+  }
+
+  .anime .plat:nth-child(3) > *,
+  .anime .plat:nth-child(3)::before {
+    transition-delay: 0.3s;
+  }
+
+  .anime .plat:nth-child(4) > *,
+  .anime .plat:nth-child(4)::before {
+    transition-delay: 0.45s;
+  }
+
+  /* Camion : l'affiche est collée au mur, le bandeau se déroule, la cocarde tourne
+     et le titre tombe comme un coup de tampon */
+  .anime .affiche {
+    opacity: 0;
+    translate: 0 2.5rem;
+    rotate: -2.5deg;
+  }
+
+  .anime .affiche.vu {
+    opacity: 1;
+    translate: 0 0;
+    rotate: 0deg;
+    transition:
+      opacity 0.5s ease,
+      translate 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.15),
+      rotate 1.1s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+  }
+
+  .anime .affiche.vu .affiche-bandeau {
+    animation: derouler 0.7s cubic-bezier(0.6, 0, 0.2, 1) 0.35s both;
+  }
+
+  .anime .affiche.vu .cocarde {
+    animation: cocarde 1.2s cubic-bezier(0.3, 1.4, 0.5, 1) 0.6s both;
+  }
+
+  .anime .affiche.vu .affiche-titre {
+    animation: tampon 0.45s cubic-bezier(0.5, 0, 0.75, 0) 1s both;
+  }
+
+  /* Carte : le Rhône se dessine, les villes s'allument, Tarascon bat trois fois */
+  .anime .carte-fleuve {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+  }
+
+  .anime .carte-villes .ville,
+  .anime .carte-tarascon {
+    opacity: 0;
+  }
+
+  .anime .carte-cadre.vu .carte-fleuve {
+    animation: tracer 1.8s cubic-bezier(0.5, 0, 0.3, 1) both;
+  }
+
+  .anime .carte-cadre.vu .carte-villes .ville {
+    animation: allumer 0.5s ease both;
+    animation-delay: calc(0.6s + var(--d, 0s));
+  }
+
+  .anime .carte-cadre.vu .ville:nth-child(3n + 2) {
+    --d: 0.25s;
+  }
+
+  .anime .carte-cadre.vu .ville:nth-child(3n) {
+    --d: 0.5s;
+  }
+
+  .anime .carte-cadre.vu .carte-tarascon {
+    animation: allumer 0.5s ease 1.4s both;
+  }
+
+  .anime .carte-cadre.vu .carte-tarascon .anneau {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: battre 1.4s ease-out 1.8s 3;
+  }
+}
+
+@keyframes monter {
+  from {
+    opacity: 0;
+    translate: 0 0.9rem;
+  }
+}
+
+@keyframes rideau {
+  to {
+    scale: 1 0;
+  }
+}
+
+@keyframes cadre {
+  from {
+    outline-offset: -14px;
+    outline-color: transparent;
+  }
+}
+
+@keyframes derouler {
+  from {
+    scale: 0 1;
+  }
+}
+
+@keyframes cocarde {
+  from {
+    opacity: 0;
+    scale: 0.3;
+    rotate: -220deg;
+  }
+}
+
+@keyframes tampon {
+  from {
+    opacity: 0;
+    scale: 1.6;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes tracer {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes allumer {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes battre {
+  0% {
+    scale: 1;
+    opacity: 1;
+  }
+
+  100% {
+    scale: 3;
+    opacity: 0;
+  }
 }

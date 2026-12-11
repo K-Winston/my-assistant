@@ -13,6 +13,24 @@ const estOuvert = (element) => {
 
 const estVisible = (element) => element.getClientRects().length > 0;
 
+// ---------- Animations à l'entrée dans l'écran ----------
+// Seulement si le visiteur accepte le mouvement : la classe « anime » cache d'abord les
+// éléments marqués data-anime, et « vu » les pose quand ils arrivent à l'écran. Sans
+// JavaScript ou avec le mouvement réduit, rien n'est caché.
+if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+  document.documentElement.classList.add("anime");
+  const vigie = new IntersectionObserver((entrees) => {
+    for (const entree of entrees) {
+      if (!entree.isIntersecting) continue;
+      entree.target.classList.add("vu");
+      vigie.unobserve(entree.target);
+    }
+  }, { rootMargin: "0px 0px -15% 0px" });
+  document.querySelectorAll("[data-anime]").forEach((element) => vigie.observe(element));
+  // À l'impression, tout doit être en place.
+  addEventListener("beforeprint", () => document.querySelectorAll("[data-anime]").forEach((e) => e.classList.add("vu")));
+}
+
 // ---------- En-tête : menu replié ou liens en ligne selon la place disponible ----------
 const header = document.querySelector(".site-header");
 const inner = header.querySelector(".header-inner");

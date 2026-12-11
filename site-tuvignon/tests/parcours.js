@@ -8,6 +8,8 @@ const debordeEnLargeur = (p) => p.evaluate(() => document.documentElement.scroll
 const affiche = (locator) => locator.evaluate((e) => getComputedStyle(e).display !== "none");
 
 async function axe(p, etiquette, verifier) {
+  // Un texte en plein fondu d'apparition n'est pas encore à son contraste final : on attend la fin.
+  await p.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));
   await p.addScriptTag({ content: AXE });
   const violations = await p.evaluate(async () => {
     const r = await window.axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] });
@@ -151,6 +153,24 @@ module.exports = async function parcours(navigateur, SITE, verifier) {
   verifier("ordinateur : bouton Menu masqué", !(await dp.getByRole("button", { name: "Menu" }).isVisible()));
   const animations = await dp.locator("#titre-principal").evaluate((el) => el.getAnimations().map((a) => a.animationName));
   verifier("ordinateur : reflet doré animé (mouvement autorisé)", animations.includes("reflet"), animations.join(","));
+  // Animations à l'entrée dans l'écran : rien ne bouge avant, tout est en place après.
+  const etat = (sel) => dp.locator(sel).evaluate((e) => ({ vu: e.classList.contains("vu"), opacite: getComputedStyle(e).opacity }));
+  verifier("ordinateur : animations actives (classe anime)", await dp.evaluate(() => document.documentElement.classList.contains("anime")));
+  const avantAffiche = await etat(".affiche");
+  await dp.locator("#camion").evaluate((e) => e.scrollIntoView({ behavior: "instant" }));
+  await dp.waitForTimeout(2200);
+  const apresAffiche = await etat(".affiche");
+  const cocarde = await dp.locator(".cocarde").evaluate((e) => e.getAnimations().map((a) => a.animationName));
+  verifier("affiche du camion : cachée avant d’être vue, posée quand on y arrive, cocarde animée",
+    !avantAffiche.vu && Number(avantAffiche.opacite) < 1 && apresAffiche.vu && apresAffiche.opacite === "1" && cocarde.includes("cocarde"),
+    `avant=${JSON.stringify(avantAffiche)} après=${JSON.stringify(apresAffiche)} cocarde=${cocarde}`);
+  await dp.locator("#secteur").evaluate((e) => e.scrollIntoView({ behavior: "instant" }));
+  await dp.waitForTimeout(300);
+  const fleuve = await dp.locator(".carte-fleuve").evaluate((e) => e.getAnimations().map((a) => a.animationName));
+  verifier("carte : le Rhône se dessine quand la carte arrive à l’écran", fleuve.includes("tracer"), fleuve.join(","));
+  await dp.evaluate(() => scrollTo(0, 0));
+  await dp.waitForTimeout(200);
+
   await dp.keyboard.press("Tab");
   const premierFocus = await dp.evaluate(() => document.activeElement.textContent.trim());
   const boiteEvitement = await dp.locator(".lien-evitement").boundingBox();
@@ -172,6 +192,9 @@ module.exports = async function parcours(navigateur, SITE, verifier) {
   await rp.goto(SITE, { waitUntil: "networkidle" });
   const nbAnimations = await rp.locator("#titre-principal").evaluate((el) => el.getAnimations().length);
   verifier("mouvement réduit : pas de reflet animé", nbAnimations === 0, `animations=${nbAnimations}`);
+  const toutes = await rp.evaluate(() => document.getAnimations().length);
+  const afficheVisible = await rp.locator(".affiche").evaluate((e) => getComputedStyle(e).opacity);
+  verifier("mouvement réduit : aucune animation dans la page, l’affiche visible sans défiler", toutes === 0 && afficheVisible === "1", `animations=${toutes}, opacité=${afficheVisible}`);
   await rm.close();
 
   // ---------- Sans JavaScript ----------
@@ -181,6 +204,8 @@ module.exports = async function parcours(navigateur, SITE, verifier) {
   await np.getByRole("button", { name: "Menu" }).click();
   verifier("sans JavaScript : le menu s’ouvre quand même", await np.locator("#site-menu").evaluate((m) => m.matches(":popover-open")));
   verifier("sans JavaScript : pas de défilement horizontal", !(await debordeEnLargeur(np)));
+  verifier("sans JavaScript : l’affiche et la carte des plats restent visibles",
+    (await np.locator(".affiche").evaluate((e) => getComputedStyle(e).opacity)) === "1" && (await np.locator(".plat").first().evaluate((e) => getComputedStyle(e).opacity)) === "1");
   verifier("sans JavaScript : le formulaire, qui ne peut rien envoyer, est masqué", !(await affiche(np.locator("#form-devis"))));
   const repli = np.locator(".devis-sans-js");
   verifier("sans JavaScript : un message donne le téléphone et l’e-mail à la place",

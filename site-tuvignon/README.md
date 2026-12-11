@@ -120,6 +120,19 @@ Ces textes ont été rédigés à partir du brief et des photos ; ils sont à co
 - les légendes des photos ;
 - les mentions légales, dont le paragraphe sur les données personnelles.
 
+## Animations
+
+- **Accueil :** au chargement, le nom reçoit un reflet doré, une fois. La photo se découvre, puis le texte arrive.
+- **En arrivant à l'écran :**
+  - les plats s'inscrivent sur la carte ;
+  - l'affiche du camion se pose, son bandeau se déroule, la cocarde tourne et le titre tombe comme un tampon ;
+  - sur la carte, le Rhône se dessine et Tarascon bat trois fois.
+- **Au survol :** un reflet passe sur les boutons.
+
+Toutes ces animations sont désactivées pour les visiteurs qui ont demandé moins de
+mouvement (réglage du système). Sans JavaScript, rien n'est caché : les éléments
+sont directement en place.
+
 ## Formulaire de devis
 
 Le site n'a pas de serveur d'envoi : le bouton « Préparer l'e-mail » ouvre la
