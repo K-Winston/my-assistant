@@ -1264,6 +1264,12 @@ textarea:focus-visible {
   white-space: nowrap !important;
 }
 
+@property --decalage {
+  syntax: "<time>";
+  inherits: true;
+  initial-value: 0s;
+}
+
 /* ---------- Mouvement ----------
    Tout est réservé aux visiteurs qui acceptent le mouvement. Les états de départ
    ne s'appliquent que sous la classe « anime », posée par main.js : sans JavaScript,
@@ -1303,10 +1309,6 @@ textarea:focus-visible {
     transform-origin: top;
     animation: rideau 1.1s cubic-bezier(0.7, 0, 0.2, 1) 0.2s both;
     pointer-events: none;
-  }
-
-  .accueil-photo {
-    animation: cadre 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.6s both;
   }
 
   /* Boutons : un reflet doré passe au survol */
@@ -1368,19 +1370,35 @@ textarea:focus-visible {
     translate: 0 0;
   }
 
-  .anime .plat:nth-child(2) > *,
-  .anime .plat:nth-child(2)::before {
-    transition-delay: 0.15s;
+  /* Décalage d'un plat à l'autre : sibling-index() là où il existe, sinon :nth-child()
+     (gardé sous @supports not, sa spécificité l'emporterait sinon) */
+  @supports (transition-delay: calc(sibling-index() * 0.1s)) {
+    /* Calculé sur le plat lui-même (propriété enregistrée), puis hérité par son contenu */
+    .anime .plat {
+      --decalage: calc((sibling-index() - 1) * 0.15s);
+    }
+
+    .anime .plat > *,
+    .anime .plat::before {
+      transition-delay: var(--decalage);
+    }
   }
 
-  .anime .plat:nth-child(3) > *,
-  .anime .plat:nth-child(3)::before {
-    transition-delay: 0.3s;
-  }
+  @supports not (transition-delay: calc(sibling-index() * 0.1s)) {
+    .anime .plat:nth-child(2) > *,
+    .anime .plat:nth-child(2)::before {
+      transition-delay: 0.15s;
+    }
 
-  .anime .plat:nth-child(4) > *,
-  .anime .plat:nth-child(4)::before {
-    transition-delay: 0.45s;
+    .anime .plat:nth-child(3) > *,
+    .anime .plat:nth-child(3)::before {
+      transition-delay: 0.3s;
+    }
+
+    .anime .plat:nth-child(4) > *,
+    .anime .plat:nth-child(4)::before {
+      transition-delay: 0.45s;
+    }
   }
 
   /* Camion : l'affiche est collée au mur, le bandeau se déroule, la cocarde tourne
@@ -1462,13 +1480,6 @@ textarea:focus-visible {
 @keyframes rideau {
   to {
     scale: 1 0;
-  }
-}
-
-@keyframes cadre {
-  from {
-    outline-offset: -14px;
-    outline-color: transparent;
   }
 }
 
