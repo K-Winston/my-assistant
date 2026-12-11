@@ -87,7 +87,18 @@ const form = document.getElementById("form-devis");
 const statut = document.getElementById("form-statut");
 const modeleStatut = document.getElementById("statut-envoi");
 
-// Les liens « Proposer une mission », « Demander un devis traiteur »…
+// Les champs propres aux événements ne servent qu'aux demandes d'événement. Désactivés,
+// ils sont masqués, ignorés par la validation et absents de l'e-mail.
+const champsEvenement = document.getElementById("si-evenement");
+const majChampsEvenement = () => {
+  champsEvenement.disabled = !form.querySelector('input[name="sujet"][value="evenement"]').checked;
+};
+majChampsEvenement();
+form.addEventListener("change", (event) => {
+  if (event.target.name === "sujet") majChampsEvenement();
+});
+
+// Les liens « Proposer une mission », « Demander un devis »…
 // cochent le bon type de demande.
 document.addEventListener("click", (event) => {
   const lien = event.target.closest("a[data-sujet]");
@@ -95,6 +106,7 @@ document.addEventListener("click", (event) => {
   const choix = form.querySelector(`input[name="sujet"][value="${lien.dataset.sujet}"]`);
   if (!choix) return;
   choix.checked = true;
+  majChampsEvenement();
   // Cocher par script ne déclenche pas « change » : on remet l'état d'erreur à jour.
   synchroniserGroupe(choix, false);
 });
@@ -229,9 +241,11 @@ form.addEventListener("submit", (event) => {
 
   const lignes = ["Bonjour,", "", valeur("message"), "", `Nom : ${valeur("nom")}`];
   if (valeur("telephone")) lignes.push(`Téléphone : ${valeur("telephone")}`);
+  if (valeur("type")) lignes.push(`Type d’événement : ${valeur("type")}`);
   if (valeur("date")) lignes.push(`Date souhaitée : ${formaterDate(valeur("date"))}`);
-  if (valeur("personnes")) lignes.push(`Nombre de personnes : ${valeur("personnes")}`);
   if (valeur("lieu")) lignes.push(`Commune : ${valeur("lieu")}`);
+  if (valeur("personnes")) lignes.push(`Nombre de personnes : ${valeur("personnes")}`);
+  if (valeur("budget")) lignes.push(`Budget par personne : ${valeur("budget")} €`);
 
   const objet = `Demande de devis : ${sujets[valeur("sujet")] ?? "demande"}`;
   const lien = `mailto:${form.dataset.adresse}?subject=${encodeURIComponent(objet)}&body=${encodeURIComponent(lignes.join("\r\n"))}`;

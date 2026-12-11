@@ -43,6 +43,8 @@ async function remplir(p, message) {
   await p.locator("#date").fill("2027-06-12");
   await p.locator("#personnes").fill("120");
   await p.locator("#lieu").fill("Saintes-Maries-de-la-Mer");
+  await p.locator("#type-evenement").selectOption("Mariage");
+  await p.locator("#budget").fill("35");
   await p.locator("#message").fill(message);
 }
 
@@ -117,7 +119,7 @@ module.exports = async function relecture(navigateur, SITE, verifier) {
     const erreurs = await suivreErreurs(p);
     await p.goto(SITE, { waitUntil: "networkidle" });
     const boutonMenu = p.getByRole("button", { name: "Menu" });
-    const secteur = p.locator('#site-menu a[href="#secteur"]');
+    const secteur = p.locator('#site-menu a[href="#camion"]');
     const largeur = async (l) => { await p.setViewportSize({ width: l, height: 800 }); await images(p); };
 
     // Garde-fou : menu ouvert, focus sur un lien, la fenêtre s'élargit assez pour les liens en ligne.
@@ -125,7 +127,7 @@ module.exports = async function relecture(navigateur, SITE, verifier) {
     await secteur.focus();
     await largeur(1280);
     const e1 = await etatEnTete(p);
-    verifier("menu ouvert puis fenêtre élargie : le focus reste sur « Secteur »", e1.enLigne && e1.focus === "#secteur", JSON.stringify(e1));
+    verifier("menu ouvert puis fenêtre élargie : le focus reste sur « Camion »", e1.enLigne && e1.focus === "#camion", JSON.stringify(e1));
 
     // Garde-fou : menu ouvert, la fenêtre s'élargit sans assez de place : le menu se rouvre, le focus reste.
     await largeur(390);
@@ -133,7 +135,7 @@ module.exports = async function relecture(navigateur, SITE, verifier) {
     await secteur.focus();
     await largeur(600);
     const e2 = await etatEnTete(p);
-    verifier("menu ouvert, fenêtre un peu plus large : menu rouvert, focus sur « Secteur »", !e2.enLigne && e2.ouvert && e2.focus === "#secteur", JSON.stringify(e2));
+    verifier("menu ouvert, fenêtre un peu plus large : menu rouvert, focus sur « Camion »", !e2.enLigne && e2.ouvert && e2.focus === "#camion", JSON.stringify(e2));
 
     // Panne : focus sur le bouton Menu ; la fenêtre s'élargit, le bouton disparaît et le focus est perdu.
     await p.keyboard.press("Escape");
@@ -141,7 +143,7 @@ module.exports = async function relecture(navigateur, SITE, verifier) {
     await boutonMenu.focus();
     await largeur(1280);
     const e3 = await etatEnTete(p);
-    verifier("focus sur « Menu » puis fenêtre élargie : focus sur le premier lien", e3.enLigne && e3.focus === "#prestations", JSON.stringify(e3));
+    verifier("focus sur « Menu » puis fenêtre élargie : focus sur le premier lien", e3.enLigne && e3.focus === "#specialites", JSON.stringify(e3));
 
     // Panne : focus sur un lien en ligne ; la fenêtre rétrécit (zoom), le lien est caché et le focus perdu.
     await secteur.focus();
@@ -199,6 +201,33 @@ module.exports = async function relecture(navigateur, SITE, verifier) {
     verifier("message trop long pour un lien mailto : rien ne s’ouvre, le statut l’explique, focus sur le message",
       liens.length === 0 && statut.length > 0 && !statut.startsWith("Votre messagerie s’ouvre") && focus === "message",
       `liens ouverts=${liens.length} ; statut="${statut.slice(0, 80)}" ; focus=${focus}`);
+    await ctx.close();
+  }
+
+  // ---------- Demande d'événement : type et budget dans l'e-mail ----------
+  {
+    // Panne : les nouveaux champs sont affichés mais oubliés dans l'e-mail préparé.
+    const ctx = await navigateur.newContext({ viewport: { width: 1280, height: 800 } });
+    const p = await ctx.newPage();
+    await p.goto(SITE + "#contact", { waitUntil: "networkidle" });
+    const liens = await capterMailto(ctx, p);
+    await remplir(p, "Un devis pour 120 personnes, merci.");
+    await p.getByRole("button", { name: "Préparer l’e-mail" }).click();
+    await p.waitForTimeout(600);
+    const u = liens[0] ? new URL(liens[0]) : null;
+    const corps = u?.searchParams.get("body") ?? "";
+    verifier("demande d’événement : objet, type d’événement et budget dans l’e-mail",
+      u?.searchParams.get("subject") === "Demande de devis : Repas ou événement" && corps.includes("Type d’événement : Mariage") && corps.includes("Budget par personne : 35 €"),
+      corps.replace(/\r?\n/g, " / ").slice(0, 200));
+
+    // Panne : passé à une mission, l'e-mail garde le type d'événement et le budget saisis avant.
+    liens.length = 0;
+    await p.locator('input[value="mission"]').check();
+    await p.getByRole("button", { name: "Préparer l’e-mail" }).click();
+    await p.waitForTimeout(600);
+    const corps2 = liens[0] ? new URL(liens[0]).searchParams.get("body") : "";
+    verifier("demande de mission : ni type d’événement ni budget dans l’e-mail",
+      !!liens[0] && !corps2.includes("Type d’événement") && !corps2.includes("Budget"), corps2.replace(/\r?\n/g, " / ").slice(0, 200));
     await ctx.close();
   }
 

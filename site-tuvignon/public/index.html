@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tuvignon, boucher artisan à Tarascon : renfort, traiteur, rôtissoire</title>
-  <meta name="description" content="Boucher indépendant basé à Tarascon : missions de boucher en renfort, traiteur pour vos événements et bientôt un camion rôtissoire. Demandez un devis.">
+  <title>Florian Tuvignon, boucher traiteur à Tarascon : mariages et fêtes</title>
+  <meta name="description" content="Florian Tuvignon, boucher traiteur à Tarascon : choucroute géante, volailles farcies et viandes à la broche cuites sur place pour vos mariages et vos fêtes. Bientôt un camion rôtissoire. Demandez un devis.">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="preload" href="fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="img/choucroute-1080.webp" imagesrcset="img/choucroute-640.webp 640w, img/choucroute-800.webp 800w, img/choucroute-1080.webp 1080w" imagesizes="(min-width: 56rem) 52vw, 100vw" fetchpriority="high">
   <link rel="stylesheet" href="css/style.css">
 
   <!-- Partage sur les réseaux sociaux.
@@ -18,8 +19,8 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Tuvignon">
-  <meta property="og:title" content="Tuvignon, boucher artisan à Tarascon">
-  <meta property="og:description" content="Renfort en boucherie, traiteur pour vos événements et bientôt un camion rôtissoire, autour de Tarascon.">
+  <meta property="og:title" content="Florian Tuvignon, boucher traiteur à Tarascon">
+  <meta property="og:description" content="Choucroute géante, volailles farcies et viandes à la broche pour vos mariages et vos fêtes, autour de Tarascon. Bientôt un camion rôtissoire.">
   <meta property="og:image" content="img/og-tuvignon.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -31,7 +32,8 @@
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "Tuvignon",
-    "description": "Prestataire boucherie, rôtissoire et événementiel : renfort en boucherie, traiteur pour les événements et camion rôtissoire.",
+    "description": "Boucher traiteur : repas de mariage, fêtes de village et repas d’entreprise, camion rôtissoire et renfort en boucherie.",
+    "founder": { "@type": "Person", "name": "Florian Tuvignon" },
     "telephone": "+33XXXXXXXXX",
     "email": "contact@tuvignon.example",
     "address": {
@@ -62,9 +64,9 @@
           <span>Menu</span>
         </button>
         <ul id="site-menu" class="site-menu" popover="auto">
-          <li><a href="#prestations">Prestations</a></li>
-          <li><a href="#realisations">Réalisations</a></li>
-          <li><a href="#secteur">Secteur</a></li>
+          <li><a href="#specialites">Spécialités</a></li>
+          <li><a href="#camion">Camion</a></li>
+          <li><a href="#professionnels">Professionnels</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
@@ -77,92 +79,131 @@
     </div>
   </header>
 
+  <!-- Les textes entre crochets [à compléter] attendent les informations de Florian :
+       ils restent visibles exprès, le site reste sur l'adresse temporaire tant qu'il en reste. -->
   <main id="contenu">
     <section class="accueil" id="haut" aria-labelledby="titre-principal">
-      <div class="enseigne">
-        <h1 id="titre-principal" class="dore" tabindex="-1">Boucher artisan à Tarascon</h1>
-        <img class="embleme"
-             src="img/logo-tuvignon-480.webp"
-             srcset="img/logo-tuvignon-240.webp 240w, img/logo-tuvignon-480.webp 480w, img/logo-tuvignon-560.webp 560w, img/logo-tuvignon-880.webp 880w"
-             sizes="(min-width: 56rem) 17rem, (min-width: 48rem) 13rem, 10rem"
-             width="480" height="462"
-             fetchpriority="high"
-             alt="Logo Tuvignon : prestataire boucherie, rôtissoire et événementiel">
-      </div>
-      <div class="accueil-suite">
-        <p class="chapeau">Je viens en renfort dans les boucheries, je cuisine pour vos fêtes et vos repas d’entreprise, et mon camion rôtissoire arrive bientôt sur les places du secteur.</p>
+      <div class="accueil-texte">
+        <h1 id="titre-principal" class="dore" tabindex="-1">
+          <span class="nom">Florian Tuvignon</span>
+          <span class="metier">boucher traiteur à&nbsp;Tarascon</span>
+        </h1>
+        <p class="chapeau">Je cuisine pour vos mariages, vos fêtes de village et vos repas d’entreprise. La choucroute, les volailles et les viandes à la broche cuisent sur place, et je les découpe devant vos invités.</p>
         <div class="actions">
-          <a class="bouton" href="#contact">Demander un devis</a>
+          <a class="bouton" href="#contact" data-sujet="evenement">Demander un devis</a>
           <a class="bouton bouton-filet" href="tel:+33XXXXXXXXX">Appeler&nbsp;le&nbsp;06&nbsp;XX&nbsp;XX&nbsp;XX&nbsp;XX</a>
         </div>
       </div>
+      <figure class="accueil-figure">
+        <img class="accueil-photo"
+             src="img/choucroute-1080.webp"
+             srcset="img/choucroute-640.webp 640w, img/choucroute-800.webp 800w, img/choucroute-1080.webp 1080w"
+             sizes="(min-width: 56rem) 52vw, 100vw"
+             width="1080" height="1040"
+             fetchpriority="high"
+             alt="La choucroute géante dans sa grande marmite : saucisses, tranches de saucisson, poitrine et palette disposées en étoile sur le chou.">
+        <figcaption>La choucroute géante, cuite sur place pour un repas en plein air.</figcaption>
+      </figure>
     </section>
 
-    <section class="section" id="prestations" aria-labelledby="prestations-titre">
-      <h2 id="prestations-titre">Prestations</h2>
-      <div class="devanture">
-        <article class="panneau" aria-labelledby="mission-titre">
-          <h3 id="mission-titre">Renfort en boucherie</h3>
-          <p class="pour-qui">Pour les boucheries, les rayons boucherie, les traiteurs et les restaurants</p>
-          <p>Je travaille dans votre laboratoire ou derrière votre comptoir, à la journée, pour une saison ou pendant un remplacement.</p>
-          <!-- [html-validate-disable-next no-redundant-role -- Safari retire la sémantique de liste avec list-style: none] -->
-          <ul class="liste" role="list">
-            <li>Découpe, désossage et parage</li>
-            <li>Préparations&nbsp;: saucisses, farces, rôtis ficelés</li>
-            <li>Tenue du comptoir et conseil aux clients</li>
-            <li>Remplacement pendant les congés ou les périodes chargées</li>
-          </ul>
-          <a class="lien-action" href="#contact" data-sujet="mission">Proposer une mission</a>
-        </article>
-
-        <article class="panneau" aria-labelledby="traiteur-titre">
-          <h3 id="traiteur-titre">Traiteur et événements</h3>
-          <p class="pour-qui">Pour les particuliers, les associations, les comités des fêtes et les entreprises</p>
-          <p>Je prépare et je cuis sur place des plats généreux, du mariage à la fête de village.</p>
-          <!-- [html-validate-disable-next no-redundant-role -- Safari retire la sémantique de liste avec list-style: none] -->
-          <ul class="liste" role="list">
-            <li>Choucroute garnie en grande marmite</li>
-            <li>Volailles désossées et farcies</li>
-            <li>Viandes rôties à la broche</li>
-            <li>Découpe et service devant vos invités</li>
-          </ul>
-          <a class="lien-action" href="#contact" data-sujet="evenement">Demander un devis traiteur</a>
-        </article>
-
-        <article class="panneau panneau-camion" aria-labelledby="camion-titre">
-          <div class="panneau-entete">
-            <h3 id="camion-titre">Camion rôtissoire</h3>
-            <p class="sceau">Bientôt</p>
-          </div>
-          <p class="pour-qui">Pour tout le monde, à emporter</p>
-          <p>Des poulets rôtis à la broche et leurs accompagnements, sur les marchés et les places autour de Tarascon.</p>
-          <p>Le camion est en préparation. Laissez vos coordonnées pour connaître les premières dates ou pour le faire venir à votre événement.</p>
-          <a class="lien-action" href="#contact" data-sujet="camion">Être prévenu des premières dates</a>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="realisations" aria-labelledby="realisations-titre">
-      <h2 id="realisations-titre">Réalisations</h2>
-      <p class="intro">Des prestations récentes, en photos.</p>
-      <div class="vitrine">
-        <figure class="cadre cadre-grand">
-          <img src="img/choucroute-1080.webp"
-               srcset="img/choucroute-640.webp 640w, img/choucroute-800.webp 800w, img/choucroute-1080.webp 1080w"
-               sizes="(min-width: 80rem) 41rem, (min-width: 56rem) 55vw, 100vw"
-               width="1080" height="1040" loading="lazy"
-               alt="Une grande marmite de choucroute garnie : saucisses, tranches de saucisson, poitrine et palette disposées en étoile sur le chou.">
-          <figcaption>Choucroute garnie, cuite sur place pour un repas en plein air.</figcaption>
-        </figure>
-        <figure class="cadre">
+    <section class="section" id="specialites" aria-labelledby="specialites-titre">
+      <h2 id="specialites-titre">Mes spécialités</h2>
+      <div class="carte-plats">
+        <!-- À FAIRE : prix « à partir de » donnés par Florian, et ses autres spécialités. -->
+        <!-- [html-validate-disable-next no-redundant-role -- Safari retire la sémantique de liste avec list-style: none] -->
+        <ul class="plats" role="list">
+          <li class="plat">
+            <h3>La choucroute géante</h3>
+            <p>Garnie de saucisses, de saucisson, de poitrine et de palette, cuite en grande marmite devant vos invités.</p>
+            <p class="prix">À partir de <span class="a-completer">[prix à compléter]</span>&nbsp;€ par personne</p>
+          </li>
+          <li class="plat">
+            <h3>Les volailles farcies</h3>
+            <p>Désossées, farcies et rôties, puis tranchées et dressées sur plateau.</p>
+            <p class="prix">À partir de <span class="a-completer">[prix à compléter]</span>&nbsp;€ par personne</p>
+          </li>
+          <li class="plat">
+            <h3>Les viandes à la broche</h3>
+            <p>Rôties sur place et découpées au moment du service.</p>
+            <p class="prix">À partir de <span class="a-completer">[prix à compléter]</span>&nbsp;€ par personne</p>
+          </li>
+          <li class="plat">
+            <h3><span class="a-completer">[Autre spécialité à compléter]</span></h3>
+            <p><span class="a-completer">[Description à compléter]</span></p>
+            <p class="prix">À partir de <span class="a-completer">[prix à compléter]</span>&nbsp;€ par personne</p>
+          </li>
+        </ul>
+        <figure class="plats-photo">
           <img src="img/volailles-1080.webp"
                srcset="img/volailles-640.webp 640w, img/volailles-800.webp 800w, img/volailles-1080.webp 1080w"
-               sizes="(min-width: 80rem) 29rem, (min-width: 56rem) 39vw, 100vw"
+               sizes="(min-width: 62rem) 30rem, 100vw"
                width="1080" height="806" loading="lazy"
                alt="Deux volailles désossées et farcies, l’une tranchée, sur un plateau doré décoré d’agrumes sculptés.">
-          <figcaption>Volailles désossées, farcies et rôties, dressées sur plateau.</figcaption>
+          <figcaption>Volailles farcies, dressées sur plateau.</figcaption>
         </figure>
       </div>
+      <p class="suite-section">Le prix dépend du nombre d’invités, du menu et du service. Je vous envoie un devis détaillé. <a href="#contact" data-sujet="evenement">Demander un devis pour votre événement</a></p>
+    </section>
+
+    <section class="section qui" id="qui" aria-labelledby="qui-titre">
+      <!-- À FAIRE : remplacer ce cadre par le portrait de Florian (photo réelle, pas d'image générée). -->
+      <div class="photo-a-venir" role="img" aria-label="Photo à venir : portrait de Florian Tuvignon">
+        <span aria-hidden="true">Photo à venir&nbsp;:<br>portrait de Florian</span>
+      </div>
+      <div class="qui-texte">
+        <h2 id="qui-titre">Qui je suis</h2>
+        <p>Je m’appelle Florian Tuvignon. Je suis boucher et je travaille à mon compte depuis Tarascon.</p>
+        <p class="a-completer">[Parcours à compléter : apprentissage, maisons où Florian a travaillé, années de métier, ce qu’il aime cuisiner pour les fêtes.]</p>
+        <p>Le logo porte mes initiales, FT.</p>
+      </div>
+    </section>
+
+    <section class="section" id="references" aria-labelledby="references-titre">
+      <h2 id="references-titre">Ils m’ont fait confiance</h2>
+      <!-- À FAIRE : événements réels (type, commune, nombre de personnes), avec l'accord des clients. -->
+      <!-- [html-validate-disable-next no-redundant-role -- Safari retire la sémantique de liste avec list-style: none] -->
+      <ul class="references" role="list">
+        <li><span class="a-completer">[Mariage, commune, nombre de personnes]</span></li>
+        <li><span class="a-completer">[Fête de village ou fête votive, commune, nombre de personnes]</span></li>
+        <li><span class="a-completer">[Repas d’entreprise ou d’association, nom si accord, nombre de personnes]</span></li>
+      </ul>
+    </section>
+
+    <section class="section-affiche" id="camion" aria-labelledby="camion-titre">
+      <div class="affiche">
+        <p class="affiche-bandeau">Bientôt autour de Tarascon</p>
+        <svg class="cocarde" viewBox="0 0 120 150" aria-hidden="true" focusable="false">
+          <path d="M44 74 30 146l18-12 10 16 6-76Z" fill="#7e1d16"/>
+          <path d="M76 74l14 72-18-12-10 16-6-76Z" fill="#ae2a20"/>
+          <circle cx="60" cy="60" r="56" fill="#ae2a20"/>
+          <circle cx="60" cy="60" r="46" fill="none" stroke="#ebdfc4" stroke-width="2" stroke-dasharray="4 5"/>
+          <circle cx="60" cy="60" r="34" fill="#ebdfc4"/>
+          <circle cx="60" cy="60" r="27" fill="#ae2a20"/>
+        </svg>
+        <h2 id="camion-titre"><span class="affiche-sur">Le camion rôtissoire</span> <span class="affiche-titre">Poulets rôtis à&nbsp;la&nbsp;broche</span></h2>
+        <p class="affiche-texte">À emporter, sur les marchés et les places du secteur. Le camion peut aussi venir à votre fête.</p>
+        <!-- À FAIRE : dates et lieux réels dès qu'ils sont fixés. -->
+        <dl class="affiche-infos">
+          <div><dt>Premières dates</dt><dd><span class="a-completer">[à compléter]</span></dd></div>
+          <div><dt>Lieux</dt><dd><span class="a-completer">[à compléter]</span></dd></div>
+        </dl>
+        <a class="bouton bouton-rouge" href="#contact" data-sujet="camion">Être prévenu des premières dates</a>
+      </div>
+    </section>
+
+    <section class="section pros" id="professionnels" aria-labelledby="pros-titre">
+      <div class="pros-texte">
+        <h2 id="pros-titre">Pour les professionnels</h2>
+        <p>Boucheries, rayons boucherie, traiteurs et restaurants&nbsp;: je viens en renfort dans votre laboratoire ou derrière votre comptoir, à la journée, pour une saison ou pendant un remplacement.</p>
+        <a class="lien-action" href="#contact" data-sujet="mission">Proposer une mission</a>
+      </div>
+      <!-- [html-validate-disable-next no-redundant-role -- Safari retire la sémantique de liste avec list-style: none] -->
+      <ul class="liste" role="list">
+        <li>Découpe, désossage et parage</li>
+        <li>Préparations&nbsp;: saucisses, farces, rôtis ficelés</li>
+        <li>Tenue du comptoir et conseil aux clients</li>
+        <li>Remplacement pendant les congés ou les périodes chargées</li>
+      </ul>
     </section>
 
     <section class="section secteur" id="secteur" aria-labelledby="secteur-titre">
@@ -214,6 +255,7 @@
       <div class="coordonnees">
         <h2 id="contact-titre">Demander un devis</h2>
         <p>Dites-moi ce dont vous avez besoin. Je vous recontacte pour préciser votre demande et vous envoyer un devis.</p>
+        <p class="delai"><span class="a-completer">[Délai de réponse à compléter, par exemple : je réponds sous 48&nbsp;heures.]</span></p>
         <dl class="moyens">
           <div>
             <dt>Par téléphone</dt>
@@ -243,8 +285,8 @@
         <fieldset class="choix">
           <legend>Votre demande concerne <span class="requis" aria-hidden="true">*</span></legend>
           <div class="options">
-            <label><input type="radio" name="sujet" value="mission" required data-error="sujet-erreur"> Une mission de boucher</label>
-            <label><input type="radio" name="sujet" value="evenement" data-error="sujet-erreur"> Un repas ou un événement</label>
+            <label><input type="radio" name="sujet" value="evenement" required checked data-error="sujet-erreur"> Un repas ou un événement</label>
+            <label><input type="radio" name="sujet" value="mission" data-error="sujet-erreur"> Une mission de boucher</label>
             <label><input type="radio" name="sujet" value="camion" data-error="sujet-erreur"> Le camion rôtissoire</label>
             <label><input type="radio" name="sujet" value="autre" data-error="sujet-erreur"> Autre chose</label>
           </div>
@@ -270,20 +312,43 @@
             <p class="erreur" id="date-erreur"><span class="icone-erreur" role="img" aria-label="Erreur">!</span> Choisissez une date à venir.</p>
           </div>
           <div class="champ">
-            <label for="personnes">Nombre de personnes</label>
-            <input id="personnes" name="personnes" type="text" inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" data-error="personnes-erreur">
-            <p class="erreur" id="personnes-erreur"><span class="icone-erreur" role="img" aria-label="Erreur">!</span> Indiquez un nombre, par exemple 80.</p>
+            <label for="lieu">Commune</label>
+            <input id="lieu" name="lieu" type="text" autocomplete="address-level2" maxlength="80">
           </div>
         </div>
 
-        <div class="champ">
-          <label for="lieu">Commune</label>
-          <input id="lieu" name="lieu" type="text" autocomplete="address-level2" maxlength="80">
-        </div>
+        <!-- Champs propres aux événements : désactivés (donc ni affichés ni envoyés) pour les autres demandes. -->
+        <fieldset class="si-evenement" id="si-evenement">
+          <legend>Votre événement</legend>
+          <div class="champ">
+            <label for="type-evenement">Type d’événement</label>
+            <select id="type-evenement" name="type">
+              <option value="">Choisir…</option>
+              <option>Mariage</option>
+              <option>Anniversaire</option>
+              <option>Fête de village</option>
+              <option>Repas d’entreprise</option>
+              <option>Autre</option>
+            </select>
+          </div>
+          <div class="champs-ligne">
+            <div class="champ">
+              <label for="personnes">Nombre de personnes</label>
+              <input id="personnes" name="personnes" type="text" inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" data-error="personnes-erreur">
+              <p class="erreur" id="personnes-erreur"><span class="icone-erreur" role="img" aria-label="Erreur">!</span> Indiquez un nombre, par exemple 80.</p>
+            </div>
+            <div class="champ">
+              <label for="budget">Budget par personne</label>
+              <span class="aide" id="budget-aide">En euros, facultatif.</span>
+              <input id="budget" name="budget" type="text" inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" aria-describedby="budget-aide" data-error="budget-erreur">
+              <p class="erreur" id="budget-erreur"><span class="icone-erreur" role="img" aria-label="Erreur">!</span> Indiquez un montant en chiffres, par exemple 30.</p>
+            </div>
+          </div>
+        </fieldset>
 
         <div class="champ">
           <label for="message">Votre message <span class="requis" aria-hidden="true">*</span></label>
-          <span class="aide" id="message-aide">Le type de repas, la durée de la mission, vos questions…</span>
+          <span class="aide" id="message-aide">Le menu qui vous tente, le déroulé de la journée, la durée de la mission, vos questions…</span>
           <textarea id="message" name="message" rows="5" required maxlength="800" aria-describedby="message-aide" data-error="message-erreur"></textarea>
           <p class="erreur" id="message-erreur"><span class="icone-erreur" role="img" aria-label="Erreur">!</span> Écrivez quelques mots sur votre demande.</p>
         </div>
@@ -299,15 +364,16 @@
 
   <footer class="pied">
     <div class="pied-inner">
-      <p class="pied-marque">Tuvignon, prestataire boucherie, rôtissoire et événementiel à Tarascon.</p>
+      <img class="pied-logo" src="img/logo-tuvignon-240.webp" width="240" height="231" loading="lazy" alt="Logo Tuvignon : prestataire boucherie, rôtissoire et événementiel">
+      <p class="pied-marque">Florian Tuvignon, boucher traiteur à Tarascon.</p>
       <details class="mentions">
         <summary>Mentions légales</summary>
         <!-- À FAIRE : compléter avec les informations de l'entreprise. L'hébergeur est Hostinger : à changer si le site part ailleurs. -->
         <dl>
-          <div><dt>Éditeur</dt><dd>[Prénom Nom], entreprise individuelle Tuvignon, [adresse], Tarascon (13150)</dd></div>
+          <div><dt>Éditeur</dt><dd>Florian Tuvignon, entreprise individuelle Tuvignon, [adresse], Tarascon (13150)</dd></div>
           <div><dt>SIRET</dt><dd>[à compléter]</dd></div>
           <div><dt>Contact</dt><dd>06&nbsp;XX&nbsp;XX&nbsp;XX&nbsp;XX, contact@tuvignon.example</dd></div>
-          <div><dt>Directeur de la publication</dt><dd>[Prénom Nom]</dd></div>
+          <div><dt>Directeur de la publication</dt><dd>Florian Tuvignon</dd></div>
           <div><dt>Hébergeur</dt><dd>Hostinger International Ltd, 61 Lordou Vironos Street, 6023 Larnaca, Chypre. Téléphone&nbsp;: +370&nbsp;645&nbsp;03378.</dd></div>
           <div><dt>Données personnelles</dt><dd>Ce site n’utilise pas de cookies et ne collecte aucune donnée personnelle. Le formulaire prépare un e-mail dans votre messagerie&nbsp;: rien n’est envoyé tant que vous ne l’envoyez pas vous-même. Comme tout serveur web, celui de l’hébergeur tient un journal technique des visites (adresse IP, date, page demandée) pour la sécurité du service.</dd></div>
           <div><dt>Photos et logo</dt><dd>© Tuvignon. Polices Young Serif et Archivo sous licence SIL Open Font License.</dd></div>
@@ -315,7 +381,6 @@
       </details>
       <p class="copyright">© 2026 Tuvignon</p>
     </div>
-    <div class="ruban" aria-hidden="true"></div>
-  </footer>
+      </footer>
 </body>
 </html>

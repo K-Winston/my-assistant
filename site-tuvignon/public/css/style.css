@@ -1,8 +1,8 @@
 /* Tuvignon : feuille de style
-   Idée directrice : une devanture de boucherie à l'ancienne. Fond laqué noir,
-   lettres dorées à la feuille, filets dorés. Le doré sert aux lettres et aux
-   filets, jamais aux grands aplats. Le bleu-blanc-rouge reste discret, comme
-   dans le logo. */
+   Idée directrice : le noir et l'or du logo, avec la Provence des fêtes votives.
+   Le doré sert aux lettres et aux filets, jamais aux grands aplats. Un seul
+   morceau de bravoure : le camion rôtissoire, présenté comme une affiche de
+   course camarguaise (papier couleur pierre de Tarascon, bandeau rouge, cocarde). */
 
 @font-face {
   font-family: "Young Serif";
@@ -33,9 +33,11 @@
   --filet-doux: rgb(216 177 90 / 0.28);
   --creme: #f2e8d3;
   --creme-doux: #c9bca2;
-  --sang: #561218;
-  --bleu: #2a47a6;
-  --rouge: #c8202f;
+  --rouge: #ae2a20;
+  --rouge-fonce: #7e1d16;
+  --pierre: #ebdfc4;
+  --encre: #000;
+  --a-completer: #ffc985;
   --erreur: #ff8f84;
   --dore: linear-gradient(172deg, #fff2c2 0%, #edcc78 24%, #bf8f35 50%, #f2d687 68%, #9a6a21 100%);
 
@@ -81,7 +83,6 @@ h1,
 h2,
 h3,
 .marque,
-.sceau,
 .telephone {
   font-family: var(--serif);
   font-weight: 400;
@@ -333,67 +334,45 @@ a:hover {
   transition: none !important;
 }
 
-/* ---------- Accueil : l'enseigne ---------- */
+/* ---------- Accueil : la choucroute géante et le nom ---------- */
 
 .accueil {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
   inline-size: var(--largeur);
   margin-inline: auto;
-  padding-block: clamp(2rem, 6vw, 4.5rem) clamp(3.5rem, 8vw, 6.5rem);
+  padding-block: clamp(2rem, 6vw, 4.5rem) clamp(3.5rem, 8vw, 6rem);
 }
 
-.enseigne {
-  position: relative;
+@media (min-width: 56rem) {
+  .accueil {
+    grid-template-columns: 5fr 6fr;
+  }
+}
+
+.accueil-texte {
   display: grid;
-  grid-template-areas:
-    "embleme"
-    "titre";
-  justify-items: start;
-  gap: 1.5rem;
-  padding: clamp(1.75rem, 5vw, 3.75rem) clamp(1.5rem, 5vw, 4rem);
-  border: 1px solid var(--or);
-  outline: 1px solid var(--or);
-  outline-offset: -9px;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
 }
 
-/* Losanges dorés aux quatre coins, qui coupent les deux filets */
-.enseigne::before {
-  --coin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M13 0 26 13 13 26 0 13Z' fill='%23000'/%3E%3Cpath d='M13 6 20 13 13 20 6 13Z' fill='%23d8b15a'/%3E%3C/svg%3E");
-  content: "";
-  position: absolute;
-  inset: -8px;
-  pointer-events: none;
-  background:
-    var(--coin) top left / 26px 26px no-repeat,
-    var(--coin) top right / 26px 26px no-repeat,
-    var(--coin) bottom left / 26px 26px no-repeat,
-    var(--coin) bottom right / 26px 26px no-repeat;
-}
-
-.enseigne h1 {
-  grid-area: titre;
+.accueil h1 {
+  display: grid;
+  gap: 0.6rem;
   margin: 0;
   color: var(--or);
-  font-size: clamp(2.6rem, 1.2rem + 4.4vw, 5rem);
-  line-height: 1.02;
-  letter-spacing: -0.01em;
+  font-size: clamp(3rem, 1.4rem + 5.2vw, 5.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
 }
 
-.embleme {
-  grid-area: embleme;
-  inline-size: 10rem;
-}
-
-@media (min-width: 48rem) {
-  .enseigne {
-    grid-template-areas: "titre embleme";
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: clamp(1.5rem, 4vw, 3.5rem);
-  }
-
-  .embleme {
-    inline-size: clamp(12rem, 6rem + 14vw, 17rem);
-  }
+/* Le métier en crème sous le nom doré : il garde sa couleur même sous le dégradé du titre */
+.accueil h1 .metier {
+  color: var(--creme);
+  -webkit-text-fill-color: var(--creme);
+  font-size: clamp(1.5rem, 1rem + 1.7vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: 0;
 }
 
 /* Lettres dorées, avec un seul reflet au chargement */
@@ -429,31 +408,46 @@ a:hover {
 }
 
 @media (forced-colors: active) {
-  .dore {
+  .dore,
+  .accueil h1 .metier {
     background: none;
     color: CanvasText;
     -webkit-text-fill-color: CanvasText;
   }
 }
 
-.accueil-suite {
-  display: grid;
-  gap: 1.75rem;
-  margin-block-start: clamp(1.75rem, 4vw, 2.5rem);
-  padding-inline: clamp(1.5rem, 5vw, 4rem);
-}
-
 .chapeau {
-  max-inline-size: 36rem;
+  max-inline-size: 34rem;
   margin: 0;
-  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
-  line-height: 1.5;
+  font-size: clamp(1.125rem, 1rem + 0.45vw, 1.3125rem);
+  line-height: 1.55;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
+}
+
+.accueil-figure {
+  margin: 0;
+}
+
+/* Cadre à double filet doré, comme une photo épinglée sur l'affiche de la fête */
+.accueil-photo {
+  inline-size: 100%;
+  padding: 0.45rem;
+  border: 1px solid var(--or);
+  outline: 1px solid var(--filet);
+  outline-offset: 5px;
+}
+
+.accueil-figure figcaption,
+.plats-photo figcaption {
+  margin-block-start: 1rem;
+  color: var(--creme-doux);
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }
 
 /* ---------- Boutons ---------- */
@@ -492,6 +486,18 @@ a:hover {
   color: #fff;
 }
 
+.bouton-rouge {
+  border-color: var(--rouge);
+  background: var(--rouge);
+  color: var(--pierre);
+}
+
+.bouton-rouge:hover {
+  border-color: var(--rouge-fonce);
+  background: var(--rouge-fonce);
+  color: #fff;
+}
+
 /* ---------- Sections ---------- */
 
 .section {
@@ -508,59 +514,306 @@ a:hover {
   line-height: 1.1;
 }
 
-.section h2:has(+ .intro) {
-  margin-block-end: 0.75rem;
+/* Informations attendues de Florian : bien visibles, pour ne pas les oublier */
+.a-completer {
+  color: var(--a-completer);
+  font-style: italic;
+  text-decoration: underline dashed 1px;
+  text-underline-offset: 0.25em;
 }
 
-.intro {
-  max-inline-size: 38rem;
-  margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
-  color: var(--creme-doux);
-}
+/* ---------- Spécialités : la carte des plats ---------- */
 
-/* ---------- Prestations : les panneaux de la devanture ---------- */
-
-.devanture {
+.carte-plats {
   display: grid;
-  gap: 1px;
-  border: 1px solid var(--filet);
-  background: var(--filet);
+  gap: clamp(2.5rem, 5vw, 4rem);
+  align-items: start;
 }
 
 @media (min-width: 62rem) {
-  .devanture {
-    grid-template-columns: repeat(3, 1fr);
+  .carte-plats {
+    grid-template-columns: 7fr 5fr;
   }
 }
 
-.panneau {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  padding: clamp(1.5rem, 3vw, 2.25rem);
-  background: var(--laque);
+.plats {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-end: 1px solid var(--filet-doux);
 }
 
-.panneau h3 {
+.plat {
+  display: grid;
+  gap: 0.4rem 2rem;
+  padding-block: 1.5rem;
+  border-block-start: 1px solid var(--filet-doux);
+}
+
+.plat:first-child {
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+
+@media (min-width: 40rem) {
+  .plat {
+    grid-template-columns: 1fr minmax(10rem, auto);
+  }
+
+  .plat > p:not(.prix) {
+    grid-column: 1;
+  }
+
+  .plat .prix {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: start;
+    max-inline-size: 13rem;
+    text-align: end;
+  }
+}
+
+.plat h3 {
   margin: 0;
   color: var(--creme);
-  font-size: clamp(1.5rem, 1.3rem + 0.6vw, 1.75rem);
+  font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.875rem);
   line-height: 1.15;
 }
 
-.panneau p {
+.plat p {
+  margin: 0;
+  max-inline-size: 34rem;
+}
+
+.prix {
+  color: var(--or-clair);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.plats-photo {
   margin: 0;
 }
 
-.pour-qui {
+.plats-photo img {
+  inline-size: 100%;
+  padding: 0.45rem;
+  border: 1px solid var(--filet);
+}
+
+.suite-section {
+  max-inline-size: 44rem;
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+}
+
+.suite-section a {
+  font-weight: 600;
+}
+
+/* ---------- Qui je suis ---------- */
+
+.qui {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+@media (min-width: 48rem) {
+  .qui {
+    grid-template-columns: minmax(14rem, 4fr) 7fr;
+  }
+
+  .photo-a-venir {
+    inline-size: min(100%, 22rem);
+  }
+}
+
+.photo-a-venir {
+  display: grid;
+  place-items: center;
+  inline-size: min(100%, 15rem);
+  aspect-ratio: 4 / 5;
+  padding: 1.5rem;
+  border: 1px dashed var(--or);
+  background: repeating-linear-gradient(135deg, transparent 0 14px, rgb(216 177 90 / 0.06) 14px 15px);
   color: var(--creme-doux);
-  font-size: 0.9375rem;
-  line-height: 1.45;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.qui-texte p {
+  max-inline-size: 36rem;
+  margin: 0 0 1rem;
+}
+
+/* ---------- Références ---------- */
+
+.references {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.references li {
+  padding-block: 1rem;
+  border-block-start: 1px solid var(--filet-doux);
+  font-family: var(--serif);
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+}
+
+/* ---------- Camion rôtissoire : l'affiche ---------- */
+
+.section-affiche {
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  background:
+    radial-gradient(circle at 50% 40%, rgb(174 42 32 / 0.16), transparent 70%),
+    var(--laque);
+  border-block-start: 1px solid var(--filet-doux);
+}
+
+.affiche {
+  display: grid;
+  justify-items: center;
+  gap: clamp(1.25rem, 3vw, 1.75rem);
+  inline-size: min(var(--largeur), 44rem);
+  margin-inline: auto;
+  padding: 0 clamp(1.25rem, 5vw, 3.5rem) clamp(2rem, 5vw, 3.25rem);
+  border: 3px solid var(--pierre);
+  outline: 1px solid var(--encre);
+  outline-offset: -9px;
+  background: var(--pierre);
+  color: var(--encre);
+  text-align: center;
+}
+
+.affiche ::selection {
+  background: var(--rouge);
+  color: var(--pierre);
+}
+
+.affiche :focus-visible {
+  outline-color: var(--rouge);
+}
+
+.affiche-bandeau {
+  justify-self: stretch;
+  margin: 0 calc(-1 * clamp(1.25rem, 5vw, 3.5rem));
+  padding: 0.7rem 1rem;
+  background: var(--rouge);
+  color: var(--pierre);
+  font-size: clamp(0.875rem, 0.8rem + 0.4vw, 1.0625rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.cocarde {
+  inline-size: clamp(4.5rem, 3rem + 5vw, 6.5rem);
+  margin-block-start: 0.5rem;
+}
+
+.affiche h2 {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  font-weight: 400;
+}
+
+.affiche-sur {
+  font-family: var(--serif);
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+  line-height: 1.15;
+}
+
+/* Le grand titre en capitales grasses des affiches de course camarguaise */
+.affiche-titre {
+  font-family: var(--sans);
+  font-size: clamp(2.35rem, 0.9rem + 6.4vw, 5rem);
+  font-weight: 850;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.affiche-texte {
+  max-inline-size: 30rem;
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+.affiche-infos {
+  display: grid;
+  justify-self: stretch;
+  margin: 0;
+  border-block: 2px solid var(--encre);
+}
+
+.affiche-infos > div {
+  padding: 0.9rem 0.5rem;
+}
+
+.affiche-infos > div + div {
+  border-block-start: 1px solid var(--encre);
+}
+
+@media (min-width: 36rem) {
+  .affiche-infos {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .affiche-infos > div + div {
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--encre);
+  }
+}
+
+.affiche-infos dt {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.affiche-infos dd {
+  margin: 0.2rem 0 0;
+  font-family: var(--serif);
+  font-size: 1.375rem;
+}
+
+.affiche .a-completer {
+  color: var(--rouge-fonce);
+}
+
+/* ---------- Pour les professionnels : un bloc sobre ---------- */
+
+.pros {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: start;
+}
+
+@media (min-width: 56rem) {
+  .pros {
+    grid-template-columns: 6fr 5fr;
+  }
+}
+
+.pros h2 {
+  color: var(--creme);
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+}
+
+.pros-texte p {
+  max-inline-size: 36rem;
+  margin: 0 0 1.25rem;
 }
 
 .liste {
   display: grid;
-  gap: 0.45rem;
+  gap: 0.6rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -583,75 +836,8 @@ a:hover {
 }
 
 .lien-action {
-  margin-block-start: auto;
-  padding-block-start: 0.5rem;
   color: var(--or-clair);
   font-weight: 600;
-}
-
-.panneau-camion {
-  background: var(--sang);
-}
-
-.panneau-entete {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.panneau-camion .pour-qui {
-  color: #e3d2b8;
-}
-
-/* Le cachet « Bientôt » : un statut, pas une décoration */
-.sceau {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  inline-size: 5.25rem;
-  aspect-ratio: 1;
-  margin: -0.5rem -0.25rem 0 0;
-  border: 1px solid var(--or);
-  border-radius: 50%;
-  outline: 1px solid var(--or);
-  outline-offset: -5px;
-  color: var(--or-clair);
-  font-size: 1.0625rem;
-  rotate: -12deg;
-}
-
-/* ---------- Réalisations : la vitrine ---------- */
-
-.vitrine {
-  display: grid;
-  gap: clamp(1.5rem, 3vw, 2.5rem);
-  align-items: start;
-}
-
-@media (min-width: 56rem) {
-  .vitrine {
-    grid-template-columns: 7fr 5fr;
-    align-items: end;
-  }
-}
-
-.cadre {
-  margin: 0;
-}
-
-.cadre img {
-  inline-size: 100%;
-  padding: 0.5rem;
-  border: 1px solid var(--filet);
-}
-
-.cadre figcaption {
-  max-inline-size: 34rem;
-  margin-block-start: 0.85rem;
-  color: var(--creme-doux);
-  font-size: 0.9375rem;
-  line-height: 1.5;
 }
 
 /* ---------- Secteur : texte et carte ---------- */
@@ -888,6 +1074,7 @@ a:hover {
 }
 
 input:not([type="radio"]),
+select,
 textarea {
   inline-size: 100%;
   min-block-size: 3rem;
@@ -906,6 +1093,7 @@ textarea {
 }
 
 input:not([type="radio"]):focus-visible,
+select:focus-visible,
 textarea:focus-visible {
   border-color: var(--or-clair);
   outline-offset: 1px;
@@ -950,6 +1138,38 @@ textarea:focus-visible {
   line-height: 1.5;
 }
 
+/* Champs propres aux événements : désactivés (voir main.js), ils disparaissent */
+.si-evenement {
+  display: grid;
+  gap: 1.5rem;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 1.25rem 0 0;
+  border: 0;
+  border-block-start: 1px solid var(--filet-doux);
+}
+
+.si-evenement:disabled {
+  display: none;
+}
+
+.si-evenement legend {
+  float: left;
+  inline-size: 100%;
+  padding: 0;
+  color: var(--or);
+  font-family: var(--serif);
+  font-size: 1.25rem;
+}
+
+.si-evenement legend + * {
+  clear: both;
+}
+
+.delai {
+  margin: 0 0 2rem;
+}
+
 .formulaire .bouton {
   justify-self: start;
 }
@@ -982,6 +1202,11 @@ textarea:focus-visible {
 .pied {
   margin-block-start: clamp(2rem, 5vw, 4rem);
   border-block-start: 1px solid var(--filet-doux);
+  border-block-end: 4px solid var(--rouge);
+}
+
+.pied-logo {
+  inline-size: 7.5rem;
 }
 
 .pied-inner {
@@ -1022,12 +1247,6 @@ textarea:focus-visible {
 
 .mentions dd {
   margin: 0;
-}
-
-/* Le ruban tricolore du logo, en fin de page */
-.ruban {
-  block-size: 4px;
-  background: linear-gradient(90deg, var(--bleu) 0 33.33%, #f4efe6 33.33% 66.66%, var(--rouge) 66.66% 100%);
 }
 
 /* Texte réservé aux lecteurs d'écran */

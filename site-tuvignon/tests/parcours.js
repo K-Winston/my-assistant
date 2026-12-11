@@ -29,6 +29,24 @@ module.exports = async function parcours(navigateur, SITE, verifier) {
   verifier("formulaire : pas de cible mailto: dans action (en HTTPS, Chrome le traite comme un formulaire non sécurisé)",
     !/^\s*mailto:/i.test(cible), `action="${cible}"`);
 
+  // Ordre validé avec Florian : l'événementiel d'abord, les professionnels après le camion.
+  const ordre = await p.locator("main > section").evaluateAll((ss) => ss.map((s) => s.id));
+  const attendu = ["haut", "specialites", "qui", "references", "camion", "professionnels", "secteur", "contact"];
+  verifier("sections dans l’ordre validé", JSON.stringify(ordre) === JSON.stringify(attendu), ordre.join(","));
+  const titre = (await p.locator("#titre-principal").innerText()).replace(/\s+/g, " ");
+  verifier("accueil : le titre nomme Florian Tuvignon, boucher traiteur", /Florian Tuvignon/.test(titre) && /boucher traiteur/i.test(titre), titre);
+  const photoAccueil = p.locator(".accueil img.accueil-photo");
+  verifier("accueil : la photo de la choucroute géante, chargée en priorité",
+    (await photoAccueil.count()) === 1 && /choucroute/.test(await photoAccueil.getAttribute("src")) && (await photoAccueil.getAttribute("fetchpriority")) === "high"
+      && (await photoAccueil.evaluate((i) => i.complete && i.naturalWidth > 0)));
+  const liensMenu = await p.locator("#site-menu a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+  verifier("menu : spécialités, camion, professionnels, contact", liensMenu.join(",") === "#specialites,#camion,#professionnels,#contact", liensMenu.join(","));
+  const prix = await p.locator("#specialites .prix").count();
+  verifier("spécialités : chaque plat a une ligne de prix « à partir de »", prix >= 3, `prix=${prix}`);
+  verifier("qui je suis : un cadre réservé au portrait, sans fausse photo",
+    (await p.locator("#qui .photo-a-venir").count()) === 1 && (await p.locator("#qui img").count()) === 0);
+  verifier("événement coché par défaut", await p.locator('input[value="evenement"]').isChecked());
+
   const menu = p.locator("#site-menu");
   const boutonMenu = p.getByRole("button", { name: "Menu" });
   const ouvert = () => menu.evaluate((m) => m.matches(":popover-open"));
@@ -51,9 +69,10 @@ module.exports = async function parcours(navigateur, SITE, verifier) {
   await p.keyboard.press("Escape");
   verifier("téléphone : Échap referme le menu", !(await ouvert()));
 
-  await p.locator('a[data-sujet="evenement"]').click();
+  await p.locator('input[value="mission"]').check();
+  await p.locator('#specialites a[data-sujet="evenement"]').click();
   await p.waitForTimeout(600);
-  verifier("lien « Demander un devis traiteur » : « Un repas ou un événement » coché", await p.locator('input[value="evenement"]').isChecked());
+  verifier("lien « Demander un devis pour votre événement » : « Un repas ou un événement » coché", await p.locator('input[value="evenement"]').isChecked());
 
   // ---------- Formulaire : erreurs ----------
   await p.goto(SITE + "?rechargement=1#contact", { waitUntil: "networkidle" });
@@ -61,10 +80,10 @@ module.exports = async function parcours(navigateur, SITE, verifier) {
   await boutonEnvoi.click();
   await p.waitForTimeout(300);
   const focus = await p.evaluate(() => document.activeElement && (document.activeElement.name || document.activeElement.id));
-  verifier("envoi vide : focus sur le premier champ en erreur", focus === "sujet", `focus=${focus}`);
+  verifier("envoi vide : focus sur le premier champ en erreur", focus === "nom", `focus=${focus}`);
   const erreursVisibles = await p.locator(".erreur").evaluateAll((els) => els.filter((e) => getComputedStyle(e).display !== "none").map((e) => e.id));
-  verifier("envoi vide : erreurs affichées sur le type de demande, le nom et le message",
-    erreursVisibles.length === 3 && ["sujet-erreur", "nom-erreur", "message-erreur"].every((id) => erreursVisibles.includes(id)), erreursVisibles.join(","));
+  verifier("envoi vide : erreurs affichées sur le nom et le message",
+    erreursVisibles.length === 2 && ["nom-erreur", "message-erreur"].every((id) => erreursVisibles.includes(id)), erreursVisibles.join(","));
   const ariaNom = await p.locator("#nom").getAttribute("aria-invalid");
   const decritNom = await p.locator("#nom").getAttribute("aria-describedby");
   verifier("envoi vide : #nom en aria-invalid et relié à son message", ariaNom === "true" && (decritNom || "").includes("nom-erreur"),
@@ -74,10 +93,16 @@ module.exports = async function parcours(navigateur, SITE, verifier) {
   await p.locator('a[data-sujet="mission"]').click();
   await p.waitForTimeout(700);
   const ariaRadios = await p.locator('input[name="sujet"]').evaluateAll((rs) => rs.map((r) => r.getAttribute("aria-invalid")));
-  verifier("lien « Proposer une mission » après une erreur : choix coché, erreur effacée",
+  verifier("lien « Proposer une mission » après une erreur : choix coché, pas d’erreur sur le type",
     (await p.locator('input[value="mission"]').isChecked()) && ariaRadios.every((a) => a === "false") && !(await affiche(p.locator("#sujet-erreur"))),
     `aria-invalid=${ariaRadios.join(",")}`);
-  await p.locator('input[value="mission"]').evaluate((r) => { r.checked = false; });
+  verifier("mission cochée : les champs propres aux événements sont masqués", !(await p.locator("#type-evenement").isVisible()) && !(await p.locator("#budget").isVisible()));
+  await p.locator('input[value="evenement"]').check();
+  verifier("événement coché : type d’événement et budget proposés", (await p.locator("#type-evenement").isVisible()) && (await p.locator("#budget").isVisible()));
+  await p.locator("#budget").fill("trente");
+  await p.locator("#lieu").focus();
+  verifier("budget en lettres : erreur affichée", await affiche(p.locator("#budget-erreur")));
+  await p.locator("#budget").fill("");
 
   await p.locator("#nom").fill("Marie Exemple");
   verifier("saisie du nom : erreur effacée", !(await affiche(p.locator("#nom-erreur"))) && (await p.locator("#nom").getAttribute("aria-invalid")) === "false");

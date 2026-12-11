@@ -84,7 +84,10 @@ npm test
 ## À compléter avant la mise en ligne
 
 Les principaux endroits sont signalés par un commentaire `À FAIRE` dans
-`public/index.html`. Pour le téléphone et l'e-mail, le plus sûr est un
+`public/index.html`. Les textes en attente sont aussi visibles sur la page : en
+italique souligné de tirets, entre crochets (classe `a-completer`). Le site reste sur
+l'adresse temporaire tant qu'il en reste. Les questions à poser à Florian sont dans
+`QUESTIONS-FLORIAN.md`. Pour le téléphone et l'e-mail, le plus sûr est un
 rechercher-remplacer sur tout le fichier : chaque valeur provisoire apparaît plusieurs
 fois.
 
@@ -92,7 +95,13 @@ fois.
 |------|----|-------------------|
 | Numéro de téléphone (texte et liens `tel:`) | en-tête, accueil, contact, messages du formulaire, message sans JavaScript, fiche JSON-LD | `06&nbsp;XX&nbsp;XX&nbsp;XX&nbsp;XX` (garder les `&nbsp;` entre les paires de chiffres) et `+33XXXXXXXXX` |
 | Adresse e-mail | attribut `data-adresse` du formulaire, lien e-mail, messages du formulaire, message sans JavaScript, fiche JSON-LD | `contact@tuvignon.example` |
-| Mentions légales (nom, SIRET, adresse) | pied de page | entre crochets `[...]` |
+| Prix « à partir de », autre spécialité | section Spécialités | `[prix à compléter]`, `[Autre spécialité à compléter]` |
+| Portrait de Florian | section Qui je suis | cadre `.photo-a-venir` à remplacer par une vraie photo (`<img>` avec un texte alternatif) |
+| Parcours | section Qui je suis | `[Parcours à compléter : …]` |
+| Événements réalisés (avec l'accord des clients) | section Ils m'ont fait confiance | `[Mariage, commune, nombre de personnes]`… |
+| Premières dates et lieux du camion | section Camion | `[à compléter]` |
+| Délai de réponse | section Contact | `[Délai de réponse à compléter…]` |
+| Mentions légales (SIRET, adresse) | pied de page | entre crochets `[...]` |
 | Adresse complète de l'image de partage | balise `og:image` | `img/og-tuvignon.jpg` |
 
 L'hébergeur est déjà indiqué dans les mentions légales (Hostinger International Ltd) :
@@ -102,9 +111,11 @@ L'hébergeur est déjà indiqué dans les mentions légales (Hostinger Internati
 
 Ces textes ont été rédigés à partir du brief et des photos ; ils sont à confirmer :
 
-- les listes de tâches et de plats (par exemple « Viandes rôties à la broche »,
-  « Découpe et service devant vos invités ») ;
-- l'offre du camion rôtissoire (poulets rôtis et accompagnements) ;
+- le titre et le texte d'accueil (« Je cuisine pour vos mariages, vos fêtes de village
+  et vos repas d'entreprise… ») ;
+- la liste des spécialités et leurs descriptions, dont « Les viandes à la broche » ;
+- les tâches proposées aux professionnels ;
+- l'offre du camion rôtissoire (poulets rôtis à emporter, venue possible à une fête) ;
 - le secteur d'intervention et la liste des communes ;
 - les légendes des photos ;
 - les mentions légales, dont le paragraphe sur les données personnelles.
@@ -116,6 +127,11 @@ messagerie du visiteur avec la demande déjà rédigée. L'adresse de destinatio
 l'attribut `data-adresse` du formulaire, et non dans `action` : sur un site en HTTPS,
 Chrome traite un formulaire qui vise une adresse `mailto:` comme non sécurisé (alerte
 dans la console, note « Bonnes pratiques » de Lighthouse à 77 au lieu de 100).
+
+« Un repas ou un événement » est coché par défaut. Pour ce choix seulement, le
+formulaire demande le type d'événement, le nombre de personnes et un budget par
+personne facultatif. Pour les autres demandes, ces champs sont désactivés : ils sont
+masqués et absents de l'e-mail.
 
 Sans JavaScript, le formulaire ne peut rien préparer : il est masqué et un message
 donne le téléphone et l'e-mail à la place.
